@@ -115,6 +115,7 @@ public class SkiaMediaElement : SkiaView, IDisposable
     private int _videoWidth, _videoHeight;
     private double _rate = 1.0;
     private bool _muted;
+    private double _volume = 1.0;
     private KeyValuePair<string, string>[] _httpHeaders = Array.Empty<KeyValuePair<string, string>>();
     private GStreamerInterop.SourceSetupCallback? _sourceSetupDelegate;
     private GStreamerInterop.DeepElementAddedCallback? _deepElementAddedDelegate;
@@ -196,6 +197,8 @@ public class SkiaMediaElement : SkiaView, IDisposable
     /// <summary>Stopwatch ticks spent installing frames on the UI thread (pixel copy: SKImage copy; zero-copy: EGLImage import).</summary>
     internal long FrameImportTicks { get; private set; }
     internal string ActiveFramePath => _framePath.ToString();
+    /// <summary>The current playbin, for tests (zero without a source).</summary>
+    internal IntPtr Playbin => _playbin;
 
     /// <summary>
     /// Set/replace the media source. Tears down the existing pipeline (if any)
@@ -517,9 +520,10 @@ public class SkiaMediaElement : SkiaView, IDisposable
 
     public void SetVolume(double volume)
     {
+        // MediaElement's volume is 0.0 - 1.0, the same scale as playbin's (1.0 is 100%).
+        _volume = Math.Clamp(volume, 0.0, 1.0);
         if (_playbin == IntPtr.Zero) return;
-        // playbin's volume range is 0.0 - 1.0; the MediaElement contract is the same.
-        g_object_set_double(_playbin, "volume", Math.Clamp(volume, 0.0, 1.0), IntPtr.Zero);
+        SetDoubleProperty(_playbin, "volume", _volume);
     }
 
     public void SetMute(bool mute)
@@ -581,6 +585,11 @@ public class SkiaMediaElement : SkiaView, IDisposable
         // Hand the source URI to playbin and prime to Ready (the state where
         // caps are negotiated but no data has flowed yet).
         g_object_set_string(_playbin, "uri", uri, IntPtr.Zero);
+
+        // Every source (and a rebuild for pixel copy) gets a new playbin, which starts at
+        // full volume and unmuted: give it the element's.
+        SetDoubleProperty(_playbin, "volume", _volume);
+        g_object_set_bool(_playbin, "mute", _muted, IntPtr.Zero);
 
         // Speed: keep the pitch when the rate changes, as MediaPlayer does.
         // scaletempo passes audio through untouched at rate 1.
@@ -1586,7 +1595,7 @@ public class SkiaMediaElement : SkiaView, IDisposable
     /// negotiation fails (measured on GStreamer 1.28 with vavp9dec). A rebuild
     /// is a one-time cost per element.
     /// </summary>
-    private void RebuildPipelineForPixelCopy()
+    internal void RebuildPipelineForPixelCopy()
     {
         var uri = _currentUri;
         if (string.IsNullOrEmpty(uri)) return;
