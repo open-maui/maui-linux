@@ -4,28 +4,30 @@ Project templates for building .NET MAUI applications on Linux desktop using Ope
 
 ## Installation
 
+For .NET 10 (without a version, the newest templates are for .NET 11):
+
 ```bash
-dotnet new install OpenMaui.Linux.Templates
+dotnet new install "OpenMaui.Linux.Templates@10.0.*"
 ```
 
 ## Templates
 
-### openmaui-linux-app
+### openmaui-linux
 
 Basic Linux app with code-based UI.
 
 ```bash
-dotnet new openmaui-linux-app -n MyApp
+dotnet new openmaui-linux -n MyApp
 cd MyApp
 dotnet run
 ```
 
-### openmaui-linux-xaml-app
+### openmaui-linux-xaml
 
 Full XAML support with standard MAUI syntax.
 
 ```bash
-dotnet new openmaui-linux-xaml-app -n MyXamlApp
+dotnet new openmaui-linux-xaml -n MyXamlApp
 cd MyXamlApp
 dotnet run
 ```
