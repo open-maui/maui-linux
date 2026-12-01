@@ -6,10 +6,11 @@ Project templates for building .NET MAUI applications on Linux desktop using Ope
 
 ```bash
 dotnet new install OpenMaui.Linux.Templates
-# For .NET 10, instead: dotnet new install "OpenMaui.Linux.Templates@10.0.*"
 ```
 
 ## Templates
+
+Projects target .NET 11. For .NET 10, add `--Framework net10.0` to the `dotnet new` command.
 
 ### openmaui-linux
 
@@ -33,7 +34,7 @@ dotnet run
 
 ## Requirements
 
-- .NET 11 SDK (`11.0.100` or later)
+- .NET 11 SDK (`11.0.100` or later), or for .NET 10 projects the .NET 10 SDK or later
 - Linux with X11 or Wayland
 - SkiaSharp native dependencies (`libSkiaSharp.so`)
 

@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 Version numbers are aligned with .NET / MAUI versions (e.g., OpenMaui 10.0.x targets .NET 10 / MAUI 10, OpenMaui 11.0.x targets .NET 11 / MAUI 11).
 
+## [11.0.10.4] - 2026-12-01
+
+> Built on .NET MAUI 11.0.10, as 11.0.10.3.
+
+### Added
+
+- **.NET 10 in the templates and the Visual Studio extension** (#33): both templates offer .NET 10 as well as .NET 11, which stays the default. Choose the framework in Visual Studio's New Project dialog, or add `--Framework net10.0` to `dotnet new`. A .NET 10 project references the OpenMaui 10.0.x and MAUI 10 packages. One templates package and one extension now serve both, so .NET 10 no longer needs the 10.0.x templates.
+
 ## [11.0.10.3] - 2026-12-01
 
 > Built on .NET MAUI 11.0.10, as 11.0.10.2.

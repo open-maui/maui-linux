@@ -5,13 +5,15 @@ Adds the OpenMaui project templates to Visual Studio's New Project dialog:
 - **OpenMaui Linux XAML Application** (`openmaui-linux-xaml`)
 - **OpenMaui Linux Application** (`openmaui-linux`), with its UI in C#
 
+Both ask for the framework: .NET 11 (the default) or .NET 10.
+
 They are the templates of `dotnet new`: the extension has no code and carries the `OpenMaui.Linux.Templates` package built from [`templates/`](../templates). `dotnet new install OpenMaui.Linux.Templates` adds the same templates to Visual Studio without the extension.
 
 ## Requirements
 
-- Visual Studio 2026, version 18.7 or later (the .NET 11 SDK needs MSBuild 18.7; Visual Studio 2022 cannot build .NET 11 projects)
-- .NET 11 SDK
-- To run and debug: [WSL](https://learn.microsoft.com/windows/wsl/about) with the .NET 11 runtime and OpenMaui's [system libraries](../docs/GETTING_STARTED.md#installing-dependencies) installed in the distribution, and Visual Studio's **.NET Debugging with WSL** component (Visual Studio Installer, Individual components)
+- For .NET 11: Visual Studio 2026, version 18.7 or later (the .NET 11 SDK needs MSBuild 18.7), and the .NET 11 SDK
+- For .NET 10: Visual Studio 2026 and the .NET 10 SDK or later (Microsoft does not support .NET 10 or .NET 11 projects in Visual Studio 2022)
+- To run and debug: [WSL](https://learn.microsoft.com/windows/wsl/about) with the project's .NET runtime (11 or 10) and OpenMaui's [system libraries](../docs/GETTING_STARTED.md#installing-dependencies) installed in the distribution, and Visual Studio's **.NET Debugging with WSL** component (Visual Studio Installer, Individual components)
 
 ## Running an app
 

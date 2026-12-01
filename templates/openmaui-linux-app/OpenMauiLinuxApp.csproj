@@ -26,16 +26,29 @@
 
   <ItemGroup>
     <!-- OpenMaui: UseLinux() stub (safe no-op on non-Linux platforms) -->
+<!--#if (Framework == "net10.0") -->
+    <PackageReference Include="OpenMaui.Hosting" Version="10.0.*" />
+<!--#else -->
     <PackageReference Include="OpenMaui.Hosting" Version="11.0.*" />
+<!--#endif -->
     <!-- OpenMaui: Full Linux platform (handlers, services, rendering), for the Linux (plain
          net11.0) target only. It also sets that target's linux-x64/linux-arm64 runtime
          identifiers. Add net11.0-android and the other MAUI targets to TargetFrameworks as in
          any MAUI app: they build with MAUI as usual and never get the Linux platform. -->
+<!--#if (Framework == "net10.0") -->
+    <PackageReference Include="OpenMaui.Controls.Linux" Version="10.0.*" Condition="!$(TargetFramework.Contains('-'))" />
+<!--#else -->
     <PackageReference Include="OpenMaui.Controls.Linux" Version="11.0.*" Condition="!$(TargetFramework.Contains('-'))" />
+<!--#endif -->
 
     <!-- Core MAUI packages -->
+<!--#if (Framework == "net10.0") -->
+    <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.*" />
+    <PackageReference Include="Microsoft.Maui.Graphics" Version="10.0.*" />
+<!--#else -->
     <PackageReference Include="Microsoft.Maui.Controls" Version="11.0.10" />
     <PackageReference Include="Microsoft.Maui.Graphics" Version="11.0.10" />
+<!--#endif -->
   </ItemGroup>
 
   <!-- Linux platform files: only compiled for the Linux target (the other targets have their
