@@ -1,44 +1,69 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
+  <!-- A Visual Studio extension without code: it carries the OpenMaui.Linux.Templates package
+       (the templates of `dotnet new`), and Templates.pkgdef tells Visual Studio's template
+       engine where it is. There is no second copy of the templates to maintain. -->
   <PropertyGroup>
-    <TargetFramework>net48</TargetFramework>
-    <LangVersion>latest</LangVersion>
-    <Nullable>enable</Nullable>
+    <TargetFramework>net472</TargetFramework>
+    <Version>11.0.10.3</Version>
+    <IsPackable>false</IsPackable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
 
-    <!-- VSIX Properties -->
-    <GeneratePkgDefFile>true</GeneratePkgDefFile>
-    <IncludeAssemblyInVSIXContainer>true</IncludeAssemblyInVSIXContainer>
+    <!-- Import the VSIX targets from the package, so `dotnet build` makes the .vsix. -->
+    <VSSDKBuildToolsAutoSetup>true</VSSDKBuildToolsAutoSetup>
+    <NoWarn>$(NoWarn);CS2008</NoWarn>
+    <GeneratePkgDefFile>false</GeneratePkgDefFile>
+    <IncludeAssemblyInVSIXContainer>false</IncludeAssemblyInVSIXContainer>
     <IncludeDebugSymbolsInVSIXContainer>false</IncludeDebugSymbolsInVSIXContainer>
     <IncludeDebugSymbolsInLocalVSIXDeployment>false</IncludeDebugSymbolsInLocalVSIXDeployment>
-    <CopyBuildOutputToOutputDirectory>true</CopyBuildOutputToOutputDirectory>
-    <CopyOutputSymbolsToOutputDirectory>false</CopyOutputSymbolsToOutputDirectory>
-    <UseCodebase>true</UseCodebase>
-
-    <!-- Extension Info -->
-    <ExtensionInstallationRoot>Extensions</ExtensionInstallationRoot>
-    <ExtensionInstallationFolder>MarketAlly\OpenMaui</ExtensionInstallationFolder>
+    <DeployExtension>false</DeployExtension>
+    <CreateVsixContainer>true</CreateVsixContainer>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.VSSDK.BuildTools" Version="17.8.2365" />
-    <PackageReference Include="Microsoft.VisualStudio.SDK" Version="17.8.37221" />
+    <PackageReference Include="Microsoft.VSSDK.BuildTools" Version="18.12.1606" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="source.extension.vsixmanifest">
-      <SubType>Designer</SubType>
-    </None>
+    <Content Include="LICENSE.txt" IncludeInVSIX="true" />
+    <Content Include="..\..\assets\icon.png" Link="icon.png" IncludeInVSIX="true" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Content Include="ProjectTemplates\**\*">
-      <IncludeInVSIX>true</IncludeInVSIX>
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Resources\**\*">
-      <IncludeInVSIX>true</IncludeInVSIX>
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-  </ItemGroup>
+  <!-- The manifest's Identity Version. -->
+  <Target Name="GetOpenMauiVsixVersion" Returns="$(Version)" />
+
+  <!-- A task, not WriteLinesToFile: off Windows MSBuild turns the registry key's backslashes
+       into slashes. -->
+  <UsingTask TaskName="OpenMauiWritePkgDef" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <Template ParameterType="System.String" Required="true" />
+      <Output ParameterType="System.String" Required="true" />
+      <Version ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        System.IO.File.WriteAllText(Output, System.IO.File.ReadAllText(Template).Replace("@VERSION@", Version));
+      ]]></Code>
+    </Task>
+  </UsingTask>
+
+  <!-- Pack the templates at this version, and write the pkgdef (its key carries the version). -->
+  <Target Name="AddOpenMauiTemplates" BeforeTargets="GetVsixSourceItems">
+    <PropertyGroup>
+      <_TemplatesDir>$(MSBuildProjectDirectory)\$(IntermediateOutputPath)templates\</_TemplatesDir>
+      <_TemplatesDir Condition="$([System.IO.Path]::IsPathRooted('$(IntermediateOutputPath)'))">$(IntermediateOutputPath)templates\</_TemplatesDir>
+      <_TemplatesPackage>$(_TemplatesDir)OpenMaui.Linux.Templates.$(Version).nupkg</_TemplatesPackage>
+      <_TemplatesPkgDef>$(_TemplatesDir)Templates.pkgdef</_TemplatesPkgDef>
+    </PropertyGroup>
+    <MSBuild Projects="..\..\templates\OpenMaui.Linux.Templates.csproj" Targets="Restore" Properties="Configuration=$(Configuration);PackageVersion=$(Version);MSBuildRestoreSessionId=$([System.Guid]::NewGuid())" RemoveProperties="TargetFramework" />
+    <MSBuild Projects="..\..\templates\OpenMaui.Linux.Templates.csproj" Targets="Pack" Properties="Configuration=$(Configuration);PackageVersion=$(Version);PackageOutputPath=$(_TemplatesDir)" RemoveProperties="TargetFramework" />
+    <OpenMauiWritePkgDef Template="$(MSBuildProjectDirectory)\Templates.pkgdef.in" Output="$(_TemplatesPkgDef)" Version="$(Version)" />
+    <ItemGroup>
+      <VSIXSourceItem Include="$(_TemplatesPackage)" VSIXSubPath="ProjectTemplates" />
+      <VSIXSourceItem Include="$(_TemplatesPkgDef)" />
+    </ItemGroup>
+  </Target>
 
 </Project>
