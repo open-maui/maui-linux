@@ -36,7 +36,8 @@ dotnet new install OpenMaui.Linux.Templates
 
 2. Create a new project:
 ```bash
-# Or openmaui-linux for code-based UI. For .NET 10, add: --Framework net10.0
+# Or openmaui-linux for code-based UI, or openmaui-app for Android, iOS, Mac Catalyst,
+# Windows and Linux in one project. For .NET 10, add: --Framework net10.0
 dotnet new openmaui-linux-xaml -n MyApp
 cd MyApp
 ```
