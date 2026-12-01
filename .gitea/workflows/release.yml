@@ -121,3 +121,31 @@ jobs:
           done
         env:
           NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+
+  # The Visual Studio extension, a job of its own: the VSIX packaging tool runs only on Windows,
+  # and the packages above do not wait for it.
+  vsix:
+    name: Build Visual Studio Extension
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Get version from tag or input
+        id: version
+        shell: pwsh
+        run: |
+          $version = "${{ gitea.event.inputs.version }}"
+          if ($version -eq "") { $version = "${{ gitea.ref_name }}" }
+          $version = $version -replace '^v', ''
+          echo "VERSION=$version" >> $env:GITHUB_OUTPUT
+
+      - name: Build extension
+        shell: pwsh
+        run: dotnet build vsix/OpenMaui.VisualStudio/OpenMaui.VisualStudio.csproj --configuration Release "-p:Version=${{ steps.version.outputs.VERSION }}" "-p:RestoreSources=https://api.nuget.org/v3/index.json"
+
+      - name: Upload extension
+        uses: actions/upload-artifact@v3
+        with:
+          name: vsix
+          path: vsix/OpenMaui.VisualStudio/bin/Release/net472/OpenMaui.VisualStudio.vsix
