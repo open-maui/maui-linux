@@ -2,15 +2,17 @@
 
 ## Visual Studio Integration
 
-### Is there a Visual Studio extension?
+### How do I create an OpenMaui app in Visual Studio?
 
-No, none is published (the one under `vsix/` is an unfinished prototype). You do not need one to create an app: Visual Studio lists the project templates installed with `dotnet new`.
+Install the `dotnet new` templates; Visual Studio lists them in its New Project dialog:
 
 ```bash
 dotnet new install OpenMaui.Linux.Templates
 ```
 
-Restart Visual Studio, then search for "OpenMaui" in File > New > Project.
+Restart Visual Studio, then search for "OpenMaui" in File > New > Project. The templates need Visual Studio 2026 (18.7 or later) and the .NET 11 SDK. The **WSL** launch profile runs and debugs the app in WSL (what it needs is in [vsix/README.md](../vsix/README.md)).
+
+The extension under [`vsix/`](../vsix/README.md) adds the same templates. It is not on the Visual Studio Marketplace yet.
 
 ---
 
@@ -74,6 +76,14 @@ Visual Studio's MAUI tooling only shows platforms officially supported by Micros
 ---
 
 ### How do I build for Linux from Visual Studio on Windows?
+
+The project must say that its plain (`net11.0`) target is the Linux app; otherwise OpenMaui decides by the machine the build runs on, leaves out `Platforms/Linux` on Windows, and the build fails with `CS5001` (no `Main`). Projects from the 11.0.10.3 templates have this. Add it to an older project, and remove `Or !$([MSBuild]::IsOSPlatform('Linux'))` from the condition on its `Platforms\Linux` exclusion:
+
+```xml
+<PropertyGroup Condition="'$(TargetFramework)' != '' And !$(TargetFramework.Contains('-'))">
+  <OpenMauiLinux>true</OpenMauiLinux>
+</PropertyGroup>
+```
 
 **Option A: Command Line (Recommended)**
 

@@ -13,7 +13,17 @@ Version numbers are aligned with .NET / MAUI versions (e.g., OpenMaui 10.0.x tar
 - **Setting `MediaElement.Volume` could silence the audio** (#31, reported and fixed by WBRK-dev in #32): the volume was passed as a `double` to the variadic `g_object_set`, which on x86-64 reads it only when its caller sets the `AL` register. A P/Invoke does not, so it worked or not by chance: where `AL` was 0, playbin's volume became about `1e-322`. It is now set with `g_object_set_property` and a `GValue`. The public `GStreamerInterop.g_object_set_double` is marked obsolete for the same reason.
 - **`MediaElement.Volume` and `ShouldMute` were lost when the player was rebuilt** (#31, #32): a value set before the source loaded did not reach its player, and a later source, or the rebuild when zero-copy video falls back to copied frames, started at full volume and unmuted. Every player now starts with the element's volume and mute.
 - **Template instructions and options**: Getting Started and the templates package's README named templates that do not exist (`maui-linux`, `openmaui-linux-app`, `openmaui-linux-xaml-app`); they are `openmaui-linux` and `openmaui-linux-xaml`. The templates' framework option called .NET 11 ".NET 10.0" and offered `net9.0`, which the OpenMaui 11 packages do not support.
-- **The documentation offered a Visual Studio extension that was never published** (#33): it said to install it from the Marketplace. The documentation now says it is unpublished and points to the `dotnet new` templates, which Visual Studio lists in its New Project dialog (see `docs/FAQ.md`).
+- **The XAML template could not be restored** (`openmaui-linux-xaml`, every 11.x release): it referenced `Microsoft.Maui.Controls.Compatibility`, which has no MAUI 11 release (`NU1102`). The template did not use it, and the reference is removed. In a project made from the template, remove that `PackageReference`.
+- **Apps made from the templates did not build on Windows**, and so not in Visual Studio (`CS5001`, no `Main`): `Platforms/Linux` was compiled only when the build ran on Linux. The templates now set `OpenMauiLinux` for their plain (`net11.0`) target, so they build, and publish for Linux, from Windows too. `docs/FAQ.md` has the change for an existing project.
+- **The documentation offered a Visual Studio extension that was never published** (#33): it said to install it from the Marketplace. It now points to the `dotnet new` templates, which Visual Studio lists in its New Project dialog (see `docs/FAQ.md`).
+
+### Added
+
+- **Launch profiles and an icon in the templates**: a WSL profile, with which Visual Studio on Windows runs and debugs the app in WSL, and a Linux profile, which `dotnet run` uses.
+
+### Changed
+
+- **The Visual Studio extension (`vsix/`) is rebuilt** (#33): the prototype's own template used APIs OpenMaui does not have and files that did not exist. The extension now has no code and carries the `OpenMaui.Linux.Templates` package itself. It is for Visual Studio 2026, since Visual Studio 2022 cannot build .NET 11 projects. It builds with `dotnet build` on Windows, and the release workflow builds it. It is not on the Marketplace yet.
 
 ## [11.0.10.2] - 2026-11-19
 
