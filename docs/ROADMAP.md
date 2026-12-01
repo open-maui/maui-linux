@@ -42,8 +42,7 @@ Guiding principle for the next releases: the existing 50+ controls do not need t
 | XAML support | Standard .NET MAUI XAML syntax |
 | GTK4 interop layer | `Gtk4InteropService` with GTK3 fallback |
 | WebView control | WebKitGTK-backed; GTK mode opt-in via `LinuxApplicationOptions.UseGtk` |
-| Project templates | Code and XAML-based (`openmaui-linux`, `openmaui-linux-xaml`) |
-| Visual Studio extension | Project templates and launch profiles |
+| Project templates | Code and XAML-based (`openmaui-linux`, `openmaui-linux-xaml`), for `dotnet new` and Visual Studio's New Project dialog |
 | AppImage packaging | `dotnet appimage` tool (separate `OpenMaui.AppImage` repo) |
 
 ### Opt-in sibling packages
