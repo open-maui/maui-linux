@@ -38,8 +38,8 @@ This project brings .NET MAUI to Linux desktops with native X11/Wayland support,
 ### Installation
 
 ```bash
-# Install the templates
-dotnet new install OpenMaui.Linux.Templates
+# Install the .NET 10 templates (without a version, the newest are for .NET 11)
+dotnet new install "OpenMaui.Linux.Templates@10.0.*"
 
 # Create a new project (choose one):
 dotnet new openmaui-linux -n MyApp           # Code-based UI

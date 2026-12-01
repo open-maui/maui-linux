@@ -1,6 +1,8 @@
 # OpenMaui Visual Studio Extension
 
-This Visual Studio extension adds Linux platform support for .NET MAUI applications.
+> **Not published, and not developed on this branch.** This is an early prototype whose template does not build. To create a .NET 10 app in Visual Studio, install the `dotnet new` templates (see [the FAQ](../docs/FAQ.md#how-do-i-create-an-openmaui-app-in-visual-studio)). The extension on the `main` branch replaces this one and is for .NET 11.
+
+This Visual Studio extension was meant to add Linux platform support for .NET MAUI applications.
 
 ## Features
 
@@ -39,19 +41,6 @@ The template includes pre-configured launch profiles:
 │    └── Publish Linux...                                  │
 └─────────────────────────────────────────────────────────┘
 ```
-
-## Installation
-
-### From Visual Studio Marketplace
-1. Open Visual Studio 2022
-2. Extensions → Manage Extensions
-3. Search for "OpenMaui"
-4. Click Download and restart VS
-
-### From VSIX File
-1. Download `OpenMaui.VisualStudio.vsix`
-2. Double-click to install
-3. Restart Visual Studio
 
 ## Building the Extension
 
