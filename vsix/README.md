@@ -2,10 +2,11 @@
 
 Adds the OpenMaui project templates to Visual Studio's New Project dialog:
 
-- **OpenMaui Linux XAML Application** (`openmaui-linux-xaml`)
-- **OpenMaui Linux Application** (`openmaui-linux`), with its UI in C#
+- **OpenMaui Multi-Platform App** (`openmaui-app`): Android, iOS, Mac Catalyst, Windows and Linux
+- **OpenMaui Linux XAML Application** (`openmaui-linux-xaml`): Linux only
+- **OpenMaui Linux Application** (`openmaui-linux`): Linux only, with its UI in C#
 
-Both ask for the framework: .NET 11 (the default) or .NET 10.
+All three ask for the framework: .NET 11 (the default) or .NET 10.
 
 They are the templates of `dotnet new`: the extension has no code and carries the `OpenMaui.Linux.Templates` package built from [`templates/`](../templates). `dotnet new install OpenMaui.Linux.Templates` adds the same templates to Visual Studio without the extension.
 
@@ -13,18 +14,21 @@ They are the templates of `dotnet new`: the extension has no code and carries th
 
 - For .NET 11: Visual Studio 2026, version 18.7 or later (the .NET 11 SDK needs MSBuild 18.7), and the .NET 11 SDK
 - For .NET 10: Visual Studio 2026 and the .NET 10 SDK or later (Microsoft does not support .NET 10 or .NET 11 projects in Visual Studio 2022)
-- To run and debug: [WSL](https://learn.microsoft.com/windows/wsl/about) with the project's .NET runtime (11 or 10) and OpenMaui's [system libraries](../docs/GETTING_STARTED.md#installing-dependencies) installed in the distribution, and Visual Studio's **.NET Debugging with WSL** component (Visual Studio Installer, Individual components)
+- For the multi-platform template: the **.NET Multi-platform App UI development** workload
+- To run and debug a Linux-only project: [WSL](https://learn.microsoft.com/windows/wsl/about) with the project's .NET runtime (11 or 10) and OpenMaui's [system libraries](../docs/GETTING_STARTED.md#installing-dependencies) installed in the distribution, and Visual Studio's **.NET Debugging with WSL** component (Visual Studio Installer, Individual components)
 
 ## Running an app
 
-A new project has two launch profiles:
+A new Linux-only project (the multi-platform template has no WSL profile) has two launch profiles:
 
 | Profile | Use |
 |---------|-----|
 | **WSL** | Visual Studio on Windows: runs the app in WSL and debugs it |
 | **Linux** | On Linux: what `dotnet run` uses (it skips the WSL profile) |
 
-The app does not run on Windows itself. To publish for Linux from Windows: `dotnet publish -c Release -r linux-x64` (or `linux-arm64`).
+The Linux app does not run on Windows itself. To publish a Linux-only project from Windows: `dotnet publish -c Release -r linux-x64` (or `linux-arm64`).
+
+A multi-platform project builds each platform on its own OS: Android and Windows on Windows, iOS and Mac Catalyst on macOS, and Linux on Linux. Build and run its Linux app on Linux, with `dotnet run`.
 
 ## Building
 

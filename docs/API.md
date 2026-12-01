@@ -16,7 +16,8 @@ Or using the project template:
 
 ```bash
 dotnet new install OpenMaui.Linux.Templates
-dotnet new openmaui-linux-xaml -n MyApp   # for .NET 10, add: --Framework net10.0
+# For all MAUI platforms and Linux, use openmaui-app. For .NET 10, add: --Framework net10.0
+dotnet new openmaui-linux-xaml -n MyApp
 ```
 
 ### Basic Application Structure

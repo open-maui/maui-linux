@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 
 Version numbers are aligned with .NET / MAUI versions (e.g., OpenMaui 10.0.x targets .NET 10 / MAUI 10, OpenMaui 11.0.x targets .NET 11 / MAUI 11).
 
+## [11.0.10.5] - 2026-12-01
+
+> Built on .NET MAUI 11.0.10, as 11.0.10.4. Only the templates and the Visual Studio extension change.
+
+### Added
+
+- **A multi-platform template, `openmaui-app`** (OpenMaui Multi-Platform App in Visual Studio): Android, iOS, Mac Catalyst, Windows and Linux in one XAML project, for .NET 11 or .NET 10. It is Microsoft's .NET MAUI App template with OpenMaui as its Linux platform. Each OS builds its own platforms: Linux on Linux (without the MAUI workload), Android and Windows on Windows, and iOS and Mac Catalyst on macOS. The other two templates are still for Linux only.
+
+### Fixed
+
+- **`docs/FAQ.md`'s steps for adding Linux to an existing MAUI project** used an API OpenMaui does not have and did not set up the Linux target. They now match the new template.
+- **A comment in the Linux templates** said that adding the other targets to `TargetFrameworks` was enough to support them. It now points to `openmaui-app`.
+
 ## [11.0.10.4] - 2026-12-01
 
 > Built on .NET MAUI 11.0.10, as 11.0.10.3.
