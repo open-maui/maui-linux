@@ -10,6 +10,13 @@
     <ApplicationTitle>OpenMauiLinuxApp</ApplicationTitle>
   </PropertyGroup>
 
+  <!-- The plain (net11.0) target is the Linux app wherever it is built, so it also builds on
+       Windows, in Visual Studio (run it there with the WSL launch profile). Without this,
+       OpenMaui decides by the machine the build runs on. -->
+  <PropertyGroup Condition="'$(TargetFramework)' != '' And !$(TargetFramework.Contains('-'))">
+    <OpenMauiLinux>true</OpenMauiLinux>
+  </PropertyGroup>
+
   <!-- Linux publishes are compiled ahead of time (ReadyToRun): the app starts faster, since MAUI,
        OpenMaui and app code is not JIT-compiled on first use (the publish is larger). Set here, in
        the project, so restore downloads the ReadyToRun compiler. Remove it to publish IL only. -->
@@ -31,9 +38,9 @@
     <PackageReference Include="Microsoft.Maui.Graphics" Version="11.0.10" />
   </ItemGroup>
 
-  <!-- Linux platform files: only compiled for the Linux target, built on Linux (the other
-       targets have their own entry points under Platforms/, as in any MAUI app). -->
-  <ItemGroup Condition="$(TargetFramework.Contains('-')) Or !$([MSBuild]::IsOSPlatform('Linux'))">
+  <!-- Linux platform files: only compiled for the Linux target (the other targets have their
+       own entry points under Platforms/, as in any MAUI app). -->
+  <ItemGroup Condition="$(TargetFramework.Contains('-'))">
     <Compile Remove="Platforms\Linux\**" />
     <None Remove="Platforms\Linux\**" />
   </ItemGroup>
