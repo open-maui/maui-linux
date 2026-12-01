@@ -5,6 +5,7 @@
   "identity": "OpenMaui.Linux.App",
   "name": "OpenMaui Linux Application",
   "shortName": "openmaui-linux",
+  "description": "A .NET MAUI application for Linux with its UI in C#, using OpenMaui platform support.",
   "tags": {
     "language": "C#",
     "type": "project"
