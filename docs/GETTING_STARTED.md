@@ -4,7 +4,7 @@ This guide will help you get started with building .NET MAUI applications for Li
 
 ## Prerequisites
 
-- .NET 9.0 SDK or later
+- .NET 11 SDK (`11.0.100` or later)
 - A current Linux distribution with X11 or Wayland (the support matrix, including which distributions ship WPE WebKit 2.54+ for the WebView, is in [VERSIONING.md](VERSIONING.md)); run `OPENMAUI_DOCTOR=1 ./YourApp` to see what your machine provides
 - X11 or Wayland display server
 
@@ -36,7 +36,7 @@ dotnet new install OpenMaui.Linux.Templates
 
 2. Create a new project:
 ```bash
-dotnet new maui-linux -n MyApp
+dotnet new openmaui-linux-xaml -n MyApp   # or openmaui-linux for code-based UI
 cd MyApp
 ```
 
