@@ -33,8 +33,8 @@
 <!--#endif -->
     <!-- OpenMaui: Full Linux platform (handlers, services, rendering), for the Linux (plain
          net11.0) target only. It also sets that target's linux-x64/linux-arm64 runtime
-         identifiers. Add net11.0-android and the other MAUI targets to TargetFrameworks as in
-         any MAUI app: they build with MAUI as usual and never get the Linux platform. -->
+         identifiers. For one app for Android, iOS, Mac Catalyst, Windows and Linux, use the
+         openmaui-app template. -->
 <!--#if (Framework == "net10.0") -->
     <PackageReference Include="OpenMaui.Controls.Linux" Version="10.0.*" Condition="!$(TargetFramework.Contains('-'))" />
 <!--#else -->
