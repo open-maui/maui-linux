@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <PackageType>Template</PackageType>
-    <PackageVersion>11.0.10.4</PackageVersion>
+    <PackageVersion>11.0.10.5</PackageVersion>
     <PackageId>OpenMaui.Linux.Templates</PackageId>
     <Title>OpenMaui Linux Project Templates</Title>
     <Authors>MarketAlly Pte Ltd, David H. Friedel Jr.</Authors>
@@ -10,6 +10,7 @@
     <Description>Project templates for building .NET MAUI applications on Linux desktop using OpenMaui.
 
 Templates included:
+- openmaui-app: Android, iOS, Mac Catalyst, Windows and Linux in one project
 - openmaui-linux: Basic Linux app with code-based UI
 - openmaui-linux-xaml: Full XAML support with standard MAUI syntax</Description>
     <PackageTags>dotnet-new;templates;maui;linux;desktop;openmaui;xaml</PackageTags>
@@ -29,6 +30,8 @@ Templates included:
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- Multi-platform template -->
+    <Content Include="openmaui-app\**\*" Exclude="openmaui-app\**\bin\**;openmaui-app\**\obj\**" />
     <!-- Code-based template -->
     <Content Include="openmaui-linux-app\**\*" Exclude="openmaui-linux-app\**\bin\**;openmaui-linux-app\**\obj\**" />
     <!-- XAML-based template -->
@@ -40,6 +43,7 @@ Templates included:
   <ItemGroup>
     <None Include="../assets/logo_only.png" Pack="true" PackagePath="" />
     <None Include="README.md" Pack="true" PackagePath="" />
+    <None Include="THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="" />
   </ItemGroup>
 
 </Project>
