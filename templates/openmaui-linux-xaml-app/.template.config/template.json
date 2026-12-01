@@ -20,11 +20,7 @@
       "choices": [
         {
           "choice": "net11.0",
-          "description": "Target .NET 10.0"
-        },
-        {
-          "choice": "net9.0",
-          "description": "Target .NET 9.0"
+          "description": "Target .NET 11.0"
         }
       ],
       "defaultValue": "net11.0",

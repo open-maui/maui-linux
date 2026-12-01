@@ -10,29 +10,29 @@ dotnet new install OpenMaui.Linux.Templates
 
 ## Templates
 
-### openmaui-linux-app
+### openmaui-linux
 
 Basic Linux app with code-based UI.
 
 ```bash
-dotnet new openmaui-linux-app -n MyApp
+dotnet new openmaui-linux -n MyApp
 cd MyApp
 dotnet run
 ```
 
-### openmaui-linux-xaml-app
+### openmaui-linux-xaml
 
 Full XAML support with standard MAUI syntax.
 
 ```bash
-dotnet new openmaui-linux-xaml-app -n MyXamlApp
+dotnet new openmaui-linux-xaml -n MyXamlApp
 cd MyXamlApp
 dotnet run
 ```
 
 ## Requirements
 
-- .NET 10.0 SDK or later
+- .NET 11 SDK (`11.0.100` or later)
 - Linux with X11 or Wayland
 - SkiaSharp native dependencies (`libSkiaSharp.so`)
 
