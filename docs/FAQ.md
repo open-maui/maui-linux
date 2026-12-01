@@ -8,10 +8,9 @@ Install the `dotnet new` templates; Visual Studio lists them in its New Project 
 
 ```bash
 dotnet new install OpenMaui.Linux.Templates
-# For .NET 10, instead: dotnet new install "OpenMaui.Linux.Templates@10.0.*"
 ```
 
-Restart Visual Studio, then search for "OpenMaui" in File > New > Project. The templates need Visual Studio 2026 (18.7 or later) and the .NET 11 SDK; the .NET 10 templates need Visual Studio 2026 and the .NET 10 SDK. The **WSL** launch profile runs and debugs the app in WSL (what it needs is in [vsix/README.md](../vsix/README.md)).
+Restart Visual Studio, then search for "OpenMaui" in File > New > Project, and choose .NET 11 or .NET 10 as the framework (with `dotnet new`, add `--Framework net10.0` for .NET 10). .NET 11 needs Visual Studio 2026 18.7 or later and the .NET 11 SDK; .NET 10 needs Visual Studio 2026 and the .NET 10 SDK or later. The **WSL** launch profile runs and debugs the app in WSL (what it needs is in [vsix/README.md](../vsix/README.md)).
 
 The extension under [`vsix/`](../vsix/README.md) adds the same templates. It is not on the Visual Studio Marketplace yet.
 
