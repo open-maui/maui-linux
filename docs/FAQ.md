@@ -2,6 +2,18 @@
 
 ## Visual Studio Integration
 
+### Is there a Visual Studio extension?
+
+No, none is published (the one under `vsix/` is an unfinished prototype). You do not need one to create an app: Visual Studio lists the project templates installed with `dotnet new`.
+
+```bash
+dotnet new install OpenMaui.Linux.Templates
+```
+
+Restart Visual Studio, then search for "OpenMaui" in File > New > Project.
+
+---
+
 ### How do I add Linux support to my existing MAUI project?
 
 Unlike Android, iOS, and Windows which appear in Visual Studio's platform dropdown, Linux requires manual configuration since it's a community platform.
