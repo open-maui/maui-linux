@@ -10,7 +10,7 @@ Install the `dotnet new` templates; Visual Studio lists them in its New Project 
 dotnet new install OpenMaui.Linux.Templates
 ```
 
-Restart Visual Studio, then search for "OpenMaui" in File > New > Project, and choose .NET 11 or .NET 10 as the framework (with `dotnet new`, add `--Framework net10.0` for .NET 10). .NET 11 needs Visual Studio 2026 18.7 or later and the .NET 11 SDK; .NET 10 needs Visual Studio 2026 and the .NET 10 SDK or later. The **WSL** launch profile runs and debugs the app in WSL (what it needs is in [vsix/README.md](../vsix/README.md)).
+Restart Visual Studio, then search for "OpenMaui" in File > New > Project. **OpenMaui Multi-Platform App** is for Android, iOS, Mac Catalyst, Windows and Linux (it needs the .NET MAUI workload); the other two templates are for Linux only. Choose .NET 11 or .NET 10 as the framework (with `dotnet new`, add `--Framework net10.0` for .NET 10). .NET 11 needs Visual Studio 2026 18.7 or later and the .NET 11 SDK; .NET 10 needs Visual Studio 2026 and the .NET 10 SDK or later. In a Linux-only project, the **WSL** launch profile runs and debugs the app in WSL (what it needs is in [vsix/README.md](../vsix/README.md)).
 
 The extension under [`vsix/`](../vsix/README.md) adds the same templates. It is not on the Visual Studio Marketplace yet.
 
@@ -18,47 +18,60 @@ The extension under [`vsix/`](../vsix/README.md) adds the same templates. It is 
 
 ### How do I add Linux support to my existing MAUI project?
 
-Unlike Android, iOS, and Windows which appear in Visual Studio's platform dropdown, Linux requires manual configuration since it's a community platform.
+Each OS builds its own platforms, and Linux builds the plain target (`net11.0`). For a new app, the `openmaui-app` template has all of this; its [project file](../templates/openmaui-app/OpenMauiApp.1.csproj) is a complete example. These steps are for .NET 11. For .NET 10, use `net10.0` and the `10.0.*` packages.
 
-**Step 1: Add the NuGet Package**
+**Step 1: Set the targets.** In the `.csproj`, replace the `TargetFrameworks` lines with these, keeping only the platforms your app has:
 
-```bash
-dotnet add package OpenMaui.Controls.Linux
+```xml
+<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">net11.0-android;net11.0-windows10.0.19041.0</TargetFrameworks>
+<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('osx'))">net11.0-ios;net11.0-maccatalyst</TargetFrameworks>
+<TargetFramework Condition="$([MSBuild]::IsOSPlatform('linux'))">net11.0</TargetFramework>
 ```
 
-Or in Visual Studio: Right-click project → Manage NuGet Packages → Search "OpenMaui.Controls.Linux"
+**Step 2: Turn off the MAUI workload on Linux.** Keep `SingleProject` as it is, and replace the `UseMaui` line with:
 
-**Step 2: Create a Linux Startup Project**
+```xml
+<UseMaui Condition="!$([MSBuild]::IsOSPlatform('linux'))">true</UseMaui>
+```
 
-Create a new folder called `Platforms/Linux` in your project and add a `Program.cs`:
+**Step 3: Add the packages.** `$(MauiVersion)` comes from the workload, so give `Microsoft.Maui.Controls` a version:
+
+```xml
+<ItemGroup>
+  <PackageReference Include="Microsoft.Maui.Controls" Version="11.0.10" />
+  <PackageReference Include="OpenMaui.Hosting" Version="11.0.*" />
+  <PackageReference Include="OpenMaui.Controls.Linux" Version="11.0.*" Condition="$([MSBuild]::IsOSPlatform('linux'))" />
+</ItemGroup>
+```
+
+**Step 4: Add `Platforms/Linux/Program.cs`:**
 
 ```csharp
-using OpenMaui.Platform.Linux;
+using Microsoft.Maui.Platform.Linux;
 
-namespace MyApp.Platforms.Linux;
+namespace MyApp;
 
 public class Program
 {
     public static void Main(string[] args)
     {
-        var app = new LinuxApplication();
-        app.MainPage = new MainPage(); // Your existing MainPage
-        app.Run();
+        var app = MauiProgram.CreateMauiApp();
+        LinuxApplication.Run(app, args);
     }
 }
 ```
 
-**Step 3: Add a Linux Build Configuration**
+**Step 5: Call `UseLinux()`** in `MauiProgram.cs`, after `.UseMauiApp<App>()`. It does nothing on the other platforms:
 
-Add to your `.csproj`:
+```csharp
+using Microsoft.Maui.Platform.Linux.Hosting;
 
-```xml
-<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)'=='Debug|net10.0'">
-  <RuntimeIdentifier>linux-x64</RuntimeIdentifier>
-</PropertyGroup>
+builder
+    .UseMauiApp<App>()
+    .UseLinux();
 ```
 
-Or create a separate `MyApp.Linux.csproj` that references your shared code.
+On Linux, `dotnet run` starts the app.
 
 ---
 
@@ -77,7 +90,7 @@ Visual Studio's MAUI tooling only shows platforms officially supported by Micros
 
 ### How do I build for Linux from Visual Studio on Windows?
 
-The project must say that its plain (`net11.0`) target is the Linux app; otherwise OpenMaui decides by the machine the build runs on, leaves out `Platforms/Linux` on Windows, and the build fails with `CS5001` (no `Main`). Projects from the 11.0.10.3 templates have this. Add it to an older project, and remove `Or !$([MSBuild]::IsOSPlatform('Linux'))` from the condition on its `Platforms\Linux` exclusion:
+This is for Linux-only projects; a multi-platform project builds its Linux app on Linux (or in WSL). The project must say that its plain (`net11.0`) target is the Linux app; otherwise OpenMaui decides by the machine the build runs on, leaves out `Platforms/Linux` on Windows, and the build fails with `CS5001` (no `Main`). Projects from the 11.0.10.3 templates have this. Add it to an older project, and remove `Or !$([MSBuild]::IsOSPlatform('Linux'))` from the condition on its `Platforms\Linux` exclusion:
 
 ```xml
 <PropertyGroup Condition="'$(TargetFramework)' != '' And !$(TargetFramework.Contains('-'))">
