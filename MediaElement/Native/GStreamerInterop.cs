@@ -226,6 +226,7 @@ public static partial class GStreamerInterop
     [DllImport(LibGObject, EntryPoint = "g_object_set", CharSet = CharSet.Ansi)]
     public static extern void g_object_set_string(IntPtr obj, [MarshalAs(UnmanagedType.LPStr)] string firstProperty, [MarshalAs(UnmanagedType.LPStr)] string value, IntPtr terminator);
 
+    [Obsolete("g_object_set is variadic, and on x86-64 a P/Invoke's double may not reach it (AL is not set): the property can get ~1e-322. Call g_object_set_property with a GValue.")]
     [DllImport(LibGObject, EntryPoint = "g_object_set", CharSet = CharSet.Ansi)]
     public static extern void g_object_set_double(IntPtr obj, [MarshalAs(UnmanagedType.LPStr)] string firstProperty, double value, IntPtr terminator);
 
