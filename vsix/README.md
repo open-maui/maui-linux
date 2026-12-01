@@ -1,138 +1,43 @@
 # OpenMaui Visual Studio Extension
 
-> **Not published.** This extension is an unfinished prototype: it is not on the Visual Studio Marketplace, there is no `.vsix` to download, and its template does not build against current OpenMaui packages. To create an OpenMaui app in Visual Studio, install the `dotnet new` templates, which Visual Studio lists in its New Project dialog:
->
-> ```bash
-> dotnet new install OpenMaui.Linux.Templates
-> ```
->
-> Then restart Visual Studio and search for "OpenMaui" in File > New > Project. The rest of this page describes the extension's design.
+Adds the OpenMaui project templates to Visual Studio's New Project dialog:
 
-This Visual Studio extension is meant to add Linux platform support for .NET MAUI applications.
+- **OpenMaui Linux XAML Application** (`openmaui-linux-xaml`)
+- **OpenMaui Linux Application** (`openmaui-linux`), with its UI in C#
 
-## Features
+They are the templates of `dotnet new`: the extension has no code and carries the `OpenMaui.Linux.Templates` package built from [`templates/`](../templates). `dotnet new install OpenMaui.Linux.Templates` adds the same templates to Visual Studio without the extension.
 
-### Project Templates
-When installed, you'll see **"OpenMaui Linux App"** in Visual Studio's New Project dialog:
+## Requirements
 
-```
-File → New → Project → Search "OpenMaui"
-```
+- Visual Studio 2026, version 18.7 or later (the .NET 11 SDK needs MSBuild 18.7; Visual Studio 2022 cannot build .NET 11 projects)
+- .NET 11 SDK
+- To run and debug: [WSL](https://learn.microsoft.com/windows/wsl/about) with the .NET 11 runtime and OpenMaui's [system libraries](../docs/GETTING_STARTED.md#installing-dependencies) installed in the distribution, and Visual Studio's **.NET Debugging with WSL** component (Visual Studio Installer, Individual components)
 
-### Launch Profiles
-The template includes pre-configured launch profiles:
+## Running an app
 
-| Profile | Description |
-|---------|-------------|
-| **Linux (Local)** | Run directly (requires Linux or WSL with GUI) |
-| **Linux (WSL)** | Run via Windows Subsystem for Linux |
-| **Linux (x64 Release)** | Build and run release for x64 |
-| **Linux (ARM64 Release)** | Build and run release for ARM64 |
-| **Publish Linux x64** | Create self-contained x64 package |
-| **Publish Linux ARM64** | Create self-contained ARM64 package |
+A new project has two launch profiles:
 
-### How It Works
+| Profile | Use |
+|---------|-----|
+| **WSL** | Visual Studio on Windows: runs the app in WSL and debugs it |
+| **Linux** | On Linux: what `dotnet run` uses (it skips the WSL profile) |
 
-```
-┌─────────────────────────────────────────────────────────┐
-│                   Visual Studio                          │
-├─────────────────────────────────────────────────────────┤
-│  File → New → Project                                    │
-│    └── OpenMaui Linux App  ←  This extension adds this  │
-├─────────────────────────────────────────────────────────┤
-│  Debug Dropdown                                          │
-│    ├── Linux (Local)                                     │
-│    ├── Linux (WSL)        ←  Launch profiles             │
-│    ├── Linux (x64 Release)                               │
-│    └── Publish Linux...                                  │
-└─────────────────────────────────────────────────────────┘
-```
+The app does not run on Windows itself. To publish for Linux from Windows: `dotnet publish -c Release -r linux-x64` (or `linux-arm64`).
 
-## Building the Extension
+## Building
 
-### Prerequisites
-- Visual Studio 2022 with "Visual Studio extension development" workload
-- .NET Framework 4.8 Developer Pack
+On Windows, with the .NET 11 SDK (Visual Studio is not needed):
 
-### Build Steps
 ```bash
-cd vsix/OpenMaui.VisualStudio
-dotnet restore
-msbuild /p:Configuration=Release
+dotnet build vsix/OpenMaui.VisualStudio -c Release
 ```
 
-The VSIX will be in `bin/Release/OpenMaui.VisualStudio.vsix`
+The extension is `vsix/OpenMaui.VisualStudio/bin/Release/net472/OpenMaui.VisualStudio.vsix`. The last step, `VsixUtil.exe`, is a Windows program, so the build stops there on other systems. `-p:Version=` sets the version of the extension and of the templates in it. The release workflow builds it on a Windows runner (the `vsix` artifact).
 
-## Project Structure
+## Files
 
-```
-vsix/
-└── OpenMaui.VisualStudio/
-    ├── OpenMaui.VisualStudio.csproj    # Extension project
-    ├── source.extension.vsixmanifest   # VSIX metadata
-    ├── ProjectTemplates/               # VS project templates
-    │   └── OpenMauiLinuxApp/
-    │       ├── OpenMauiLinuxApp.vstemplate
-    │       ├── OpenMauiLinuxApp.csproj
-    │       ├── Program.cs
-    │       ├── App.cs
-    │       ├── MainPage.cs
-    │       ├── MainPage.xaml
-    │       └── Properties/
-    │           └── launchSettings.json
-    └── Resources/
-        ├── Icon.png
-        └── Preview.png
-```
-
-## Adding Linux to Existing MAUI Projects
-
-If you have an existing MAUI project and want to add Linux support:
-
-### Option 1: Add Platform Folder
-1. Add `Platforms/Linux/Program.cs` to your project
-2. Add `OpenMaui.Controls.Linux` NuGet package
-3. Copy `launchSettings.json` from template to `Properties/`
-
-### Option 2: Create Companion Project
-1. Create new "OpenMaui Linux App" project
-2. Reference your shared MAUI library
-3. Build Linux version separately
-
-## Debugging on Linux
-
-### Via WSL (Recommended)
-1. Install WSL 2 with Ubuntu
-2. Install .NET SDK in WSL: `sudo apt install dotnet-sdk-9.0`
-3. Install X11 libs: `sudo apt install libx11-6`
-4. Select "Linux (WSL)" profile and press F5
-
-### Via Remote Machine
-1. Set up SSH access to Linux machine
-2. Install `vsdbg` on remote machine
-3. Configure remote debugging in VS
-
-### Via Virtual Machine
-1. Set up Linux VM (VMware, VirtualBox, Hyper-V)
-2. Share project folder with VM
-3. Build and run inside VM
-
-## Troubleshooting
-
-### "Cannot find 'wsl.exe'"
-Install WSL: `wsl --install` in PowerShell (Admin)
-
-### "Display not found"
-Ensure WSLg is enabled (Windows 11) or configure X server (Windows 10)
-
-### Template not appearing
-1. Clear template cache: `devenv /updateconfiguration`
-2. Restart Visual Studio
-
-## License
-
-MIT License - Copyright (c) 2025 MarketAlly Pte Ltd
-
----
-
-*Developed by MarketAlly Pte Ltd • Lead Architect: David H. Friedel Jr.*
+| File | Purpose |
+|------|---------|
+| `OpenMaui.VisualStudio.csproj` | Packs the templates and adds them to the extension |
+| `source.extension.vsixmanifest` | Name, version and supported Visual Studio versions |
+| `Templates.pkgdef.in` | Tells Visual Studio's template engine where the templates are (the build fills in the version) |
