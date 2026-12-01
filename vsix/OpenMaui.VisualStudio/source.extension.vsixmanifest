@@ -3,14 +3,14 @@
   <Metadata>
     <Identity Id="OpenMaui.VisualStudio" Version="|%CurrentProject%;GetOpenMauiVsixVersion|" Language="en-US" Publisher="MarketAlly Pte Ltd" />
     <DisplayName>OpenMaui - Linux Platform for .NET MAUI</DisplayName>
-    <Description xml:space="preserve">Project templates for .NET MAUI apps on Linux with OpenMaui, for .NET 11 or .NET 10, in XAML or C#, with a launch profile that runs and debugs the app in WSL.</Description>
+    <Description xml:space="preserve">Project templates for .NET MAUI apps with OpenMaui: Android, iOS, Mac Catalyst, Windows and Linux in one project, or Linux only. For .NET 11 or .NET 10, and Linux-only projects can be run and debugged in WSL.</Description>
     <MoreInfo>https://github.com/open-maui/maui-linux</MoreInfo>
     <License>LICENSE.txt</License>
     <GettingStartedGuide>https://github.com/open-maui/maui-linux/blob/main/docs/GETTING_STARTED.md</GettingStartedGuide>
     <ReleaseNotes>https://github.com/open-maui/maui-linux/blob/main/CHANGELOG.md</ReleaseNotes>
     <Icon>icon.png</Icon>
     <PreviewImage>icon.png</PreviewImage>
-    <Tags>maui, linux, desktop, cross-platform, openmaui, dotnet, templates, wsl</Tags>
+    <Tags>maui, linux, android, ios, windows, desktop, cross-platform, openmaui, dotnet, templates, wsl</Tags>
   </Metadata>
   <Installation>
     <!-- The templates target .NET 11 or .NET 10: both need Visual Studio 2026 (18.x), .NET 11 18.7 or later. -->
