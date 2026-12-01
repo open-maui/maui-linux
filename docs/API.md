@@ -16,6 +16,7 @@ Or using the project template:
 
 ```bash
 dotnet new install OpenMaui.Linux.Templates
+# For .NET 10, instead: dotnet new install "OpenMaui.Linux.Templates@10.0.*"
 dotnet new openmaui-linux-xaml -n MyApp
 ```
 
