@@ -12,6 +12,14 @@ Version numbers are aligned with .NET / MAUI versions (e.g., OpenMaui 10.0.x tar
 
 - **Setting `MediaElement.Volume` could silence the audio** (#31, reported and fixed by WBRK-dev in #32): the volume was passed as a `double` to the variadic `g_object_set`, which on x86-64 reads it only when its caller sets the `AL` register. A P/Invoke does not, so it worked or not by chance: where `AL` was 0, playbin's volume became about `1e-322`. It is now set with `g_object_set_property` and a `GValue`. The public `GStreamerInterop.g_object_set_double` is marked obsolete for the same reason.
 - **`MediaElement.Volume` and `ShouldMute` were lost when the player was rebuilt** (#31, #32): a value set before the source loaded did not reach its player, and a later source, or the rebuild when zero-copy video falls back to copied frames, started at full volume and unmuted. Every player now starts with the element's volume and mute.
+- **Apps made from the templates did not build on Windows**, and so not in Visual Studio (`CS5001`, no `Main`): `Platforms/Linux` was compiled only when the build ran on Linux. The templates now set `OpenMauiLinux` for their plain (`net10.0`) target, so they build, and publish for Linux, from Windows too. `docs/FAQ.md` has the change for an existing project.
+- **The documented template install command installed the .NET 11 templates**: without a version, `dotnet new install OpenMaui.Linux.Templates` takes the newest release. For .NET 10, use `dotnet new install "OpenMaui.Linux.Templates@10.0.*"`.
+- **Template instructions and options**: Getting Started and the templates package's README named templates that do not exist (`maui-linux`, `openmaui-linux-app`, `openmaui-linux-xaml-app`); they are `openmaui-linux` and `openmaui-linux-xaml`. The templates' framework option offered `net9.0`, which the OpenMaui 10 packages do not support.
+- **The documentation offered a Visual Studio extension that was never published** (#33): it said to install it from the Marketplace. It now points to the `dotnet new` templates, which Visual Studio lists in its New Project dialog (see `docs/FAQ.md`).
+
+### Added
+
+- **Launch profiles and an icon in the templates**: a WSL profile, with which Visual Studio on Windows runs and debugs the app in WSL, and a Linux profile, which `dotnet run` uses.
 
 ## [10.0.130.1] - 2026-11-19
 
