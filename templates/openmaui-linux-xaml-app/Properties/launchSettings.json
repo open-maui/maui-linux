@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "WSL": {
+      "commandName": "WSL",
+      "distributionName": ""
+    },
+    "Linux": {
+      "commandName": "Project"
+    }
+  }
+}
