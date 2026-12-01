@@ -1,0 +1,150 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "MarketAlly Pte Ltd",
+  "classifications": [
+    "MAUI",
+    "Android",
+    "iOS",
+    "macOS",
+    "Windows",
+    "Linux",
+    "Mobile",
+    "Desktop",
+    "App",
+    "OpenMaui",
+    "XAML"
+  ],
+  "identity": "OpenMaui.App",
+  "name": "OpenMaui Multi-Platform App",
+  "shortName": "openmaui-app",
+  "description": "A .NET MAUI app for Android, iOS, Mac Catalyst, Windows and Linux, with OpenMaui as the Linux platform.",
+  "tags": {
+    "language": "C#",
+    "type": "project"
+  },
+  "sourceName": "OpenMauiApp.1",
+  "defaultName": "OpenMauiApp",
+  "preferNameDirectory": true,
+  "sources": [
+    {
+      "source": "./",
+      "target": "./",
+      "copyOnly": [
+        "**/*.svg",
+        "**/*.ttf",
+        "**/*.png"
+      ]
+    }
+  ],
+  "symbols": {
+    "Framework": {
+      "type": "parameter",
+      "description": "The target framework for the project.",
+      "datatype": "choice",
+      "choices": [
+        {
+          "choice": "net11.0",
+          "description": "Target .NET 11.0"
+        },
+        {
+          "choice": "net10.0",
+          "description": "Target .NET 10.0"
+        }
+      ],
+      "defaultValue": "net11.0",
+      "replaces": "net11.0"
+    },
+    "applicationId": {
+      "type": "parameter",
+      "description": "Overrides the $(ApplicationId) in the project",
+      "datatype": "string"
+    },
+    "PhoneProductId": {
+      "type": "generated",
+      "generator": "guid",
+      "replaces": "$guid9$"
+    },
+    "nameToLower": {
+      "type": "generated",
+      "generator": "casing",
+      "parameters": {
+        "source": "name",
+        "toLower": true
+      }
+    },
+    "nameToAppId": {
+      "type": "generated",
+      "generator": "regex",
+      "dataType": "string",
+      "parameters": {
+        "source": "nameToLower",
+        "steps": [
+          {
+            "regex": "[^a-z0-9_\\.]",
+            "replacement": ""
+          }
+        ]
+      }
+    },
+    "XmlEncodedAppNameParam": {
+      "type": "derived",
+      "valueSource": "name",
+      "valueTransform": "encode",
+      "replaces": "XmlEncodedAppName"
+    },
+    "defaultAppId": {
+      "type": "generated",
+      "generator": "join",
+      "parameters": {
+        "symbols": [
+          {
+            "type": "const",
+            "value": "com.companyname."
+          },
+          {
+            "type": "ref",
+            "value": "nameToAppId"
+          }
+        ]
+      }
+    },
+    "finalAppId": {
+      "type": "generated",
+      "generator": "coalesce",
+      "parameters": {
+        "sourceVariableName": "applicationId",
+        "fallbackVariableName": "defaultAppId"
+      },
+      "replaces": "com.companyname.mauiapp"
+    },
+    "skipRestore": {
+      "type": "parameter",
+      "datatype": "bool",
+      "description": "Skip automatic restore after project creation.",
+      "defaultValue": "false"
+    }
+  },
+  "forms": {
+    "encode": {
+      "identifier": "xmlEncode"
+    }
+  },
+  "primaryOutputs": [
+    {
+      "path": "OpenMauiApp.1.csproj"
+    }
+  ],
+  "postActions": [
+    {
+      "condition": "(!skipRestore)",
+      "description": "Restore NuGet packages required by this project.",
+      "manualInstructions": [
+        {
+          "text": "Run 'dotnet restore'"
+        }
+      ],
+      "actionId": "210D431B-A78B-4D2F-B762-4ED3E3EA9025",
+      "continueOnError": true
+    }
+  ]
+}
