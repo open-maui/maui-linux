@@ -6,6 +6,7 @@ Project templates for building .NET MAUI applications on Linux desktop using Ope
 
 ```bash
 dotnet new install OpenMaui.Linux.Templates
+# For .NET 10, instead: dotnet new install "OpenMaui.Linux.Templates@10.0.*"
 ```
 
 ## Templates

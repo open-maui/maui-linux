@@ -32,6 +32,7 @@ sudo pacman -S libx11 libxrandr libxcursor libxi mesa fontconfig
 1. Install the template:
 ```bash
 dotnet new install OpenMaui.Linux.Templates
+# For .NET 10, instead: dotnet new install "OpenMaui.Linux.Templates@10.0.*"
 ```
 
 2. Create a new project:
