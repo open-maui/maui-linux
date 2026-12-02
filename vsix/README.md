@@ -8,6 +8,8 @@ Adds the OpenMaui project templates to Visual Studio's New Project dialog:
 
 All three ask for the framework: .NET 11 (the default) or .NET 10.
 
+Install it from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=MarketAlly.OpenMauiLinux), or in Visual Studio from Extensions > Manage Extensions (search for "OpenMaui").
+
 They are the templates of `dotnet new`: the extension has no code and carries the `OpenMaui.Linux.Templates` package built from [`templates/`](../templates). `dotnet new install OpenMaui.Linux.Templates` adds the same templates to Visual Studio without the extension.
 
 ## Requirements
