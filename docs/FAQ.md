@@ -4,15 +4,15 @@
 
 ### How do I create an OpenMaui app in Visual Studio?
 
-Install the `dotnet new` templates; Visual Studio lists them in its New Project dialog:
+Install the [OpenMaui extension](https://marketplace.visualstudio.com/items?itemName=MarketAlly.OpenMauiLinux) from the Visual Studio Marketplace (in Visual Studio: Extensions > Manage Extensions, search for "OpenMaui"). Or install the `dotnet new` templates, which Visual Studio also lists in its New Project dialog:
 
 ```bash
 dotnet new install OpenMaui.Linux.Templates
 ```
 
-Restart Visual Studio, then search for "OpenMaui" in File > New > Project. **OpenMaui Multi-Platform App** is for Android, iOS, Mac Catalyst, Windows and Linux (it needs the .NET MAUI workload); the other two templates are for Linux only. Choose .NET 11 or .NET 10 as the framework (with `dotnet new`, add `--Framework net10.0` for .NET 10). .NET 11 needs Visual Studio 2026 18.7 or later and the .NET 11 SDK; .NET 10 needs Visual Studio 2026 and the .NET 10 SDK or later. In a Linux-only project, the **WSL** launch profile runs and debugs the app in WSL (what it needs is in [vsix/README.md](../vsix/README.md)).
+Use one or the other: the extension carries the same templates, so if you installed them with `dotnet new install`, run `dotnet new uninstall OpenMaui.Linux.Templates` before installing the extension.
 
-The extension under [`vsix/`](../vsix/README.md) adds the same templates. It is not on the Visual Studio Marketplace yet.
+Restart Visual Studio, then search for "OpenMaui" in File > New > Project. **OpenMaui Multi-Platform App** is for Android, iOS, Mac Catalyst, Windows and Linux (it needs the .NET MAUI workload); the other two templates are for Linux only. Choose .NET 11 or .NET 10 as the framework (with `dotnet new`, add `--Framework net10.0` for .NET 10). .NET 11 needs Visual Studio 2026 18.7 or later and the .NET 11 SDK; .NET 10 needs Visual Studio 2026 and the .NET 10 SDK or later. In a Linux-only project, the **WSL** launch profile runs and debugs the app in WSL (what it needs is in [vsix/README.md](../vsix/README.md)).
 
 ---
 

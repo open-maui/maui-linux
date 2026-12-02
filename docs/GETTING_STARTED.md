@@ -47,6 +47,8 @@ cd MyApp
 dotnet run
 ```
 
+In Visual Studio 2026, the [OpenMaui extension](https://marketplace.visualstudio.com/items?itemName=MarketAlly.OpenMauiLinux) adds the same templates to File > New > Project.
+
 ### Manual Setup
 
 1. Create a new console application:
