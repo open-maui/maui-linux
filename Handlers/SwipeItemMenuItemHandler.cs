@@ -63,21 +63,8 @@ public partial class SwipeItemMenuItemHandler : ElementHandler<ISwipeItemMenuIte
     {
         base.ConnectHandler(platformView);
         platformView.Invoked += OnInvoked;
-        _observed = VirtualView as System.ComponentModel.INotifyPropertyChanged;
-        if (_observed is not null)
-            _observed.PropertyChanged += OnVirtualViewPropertyChanged;
-    }
-
-    private System.ComponentModel.INotifyPropertyChanged? _observed;
-
-    /// <summary>
-    /// A Controls MenuItem reports a change of its icon (or of the icon source's contents) as
-    /// IconImageSource, a name MAUI's mapper does not list: the icon follows it.
-    /// </summary>
-    private void OnVirtualViewPropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
-    {
-        if (e.PropertyName == nameof(Microsoft.Maui.Controls.MenuItem.IconImageSource) && VirtualView is not null)
-            UpdateValue(nameof(IMenuElement.Source));
+        // A new icon, or a change in the icon source's contents, arrives as IMenuElement.Source:
+        // since MAUI 11.0.20 a Controls MenuItem updates it on its handler itself.
     }
 
     protected override void DisconnectHandler(SkiaSwipeItem platformView)
@@ -85,9 +72,6 @@ public partial class SwipeItemMenuItemHandler : ElementHandler<ISwipeItemMenuIte
         // As MAUI's Windows handler: a load in flight is dropped and the icon released.
         platformView.ReleaseIcon();
         platformView.Invoked -= OnInvoked;
-        if (_observed is not null)
-            _observed.PropertyChanged -= OnVirtualViewPropertyChanged;
-        _observed = null;
         base.DisconnectHandler(platformView);
     }
 

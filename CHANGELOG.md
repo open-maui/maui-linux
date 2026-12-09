@@ -4,6 +4,24 @@ All notable changes to this project will be documented in this file.
 
 Version numbers are aligned with .NET / MAUI versions (e.g., OpenMaui 10.0.x targets .NET 10 / MAUI 10, OpenMaui 11.0.x targets .NET 11 / MAUI 11).
 
+## [11.0.20.1] - unreleased
+
+> Built on .NET MAUI 11.0.20, the second MAUI 11 servicing release. The .NET 11 SDK and runtime it needs are unchanged (`11.0.100`, `11.0.0`).
+
+### Changed
+
+- **MAUI 11.0.20**: every package depends on MAUI 11.0.20 (`Microsoft.Maui.Controls`, `Graphics`, `Graphics.Skia`, `Controls.Maps`, `Components.WebView.Maui`), and so do the project templates and the Visual Studio templates. MAUI 11.0.20 depends on the .NET 11.0.1 libraries (`Microsoft.Extensions.*` 11.0.1), and `OpenMaui.Controls.Linux.Blazor` moves to `Microsoft.AspNetCore.Components.WebView` and `Microsoft.Extensions.FileProviders.Physical` 11.0.1 with it. Move an app's own `Microsoft.Maui.Controls` reference to 11.0.20, or restore fails with `NU1605` (see `docs/MIGRATION.md`). dotnet/maui's 11.0.20 device tests pass, as on 11.0.10: Core 1631 (91 skipped), Controls 612 (4 skipped), Essentials 242 (41 skipped). The stub scan's 6 new findings are reviewed: the IndicatorView template and the CollectionView tap below, and Windows internals OpenMaui's Skia views replace (2,495 findings reviewed, the same 4 open).
+- **A tap on an item of a CollectionView that selects is the list's (MAUI 11.0.20)**: with `SelectionMode` Single or Multiple, a tap that selects an item no longer fires a `TapGestureRecognizer` on the list's parents, as MAUI 11.0.20 does on Windows and iOS and Android always did ([dotnet/maui#39630](https://github.com/dotnet/maui/issues/39630)). A parent's recognizer could also take the tap before the list, so the item was not selected. A list with `SelectionMode` None lets the tap through, as before, and recognizers inside the item still fire.
+
+### Added
+
+- **`IndicatorView.IndicatorTemplate`**: the template's views show the indicators instead of the drawn dots, one per item, coloured and tapped to select as on Windows, also when the template is set or replaced after the view is shown (MAUI 11.0.20 maps `IndicatorsLayoutOverride` again when it changes). Setting the template back to null brings back the drawn indicators. Before, the template was ignored.
+
+### Fixed
+
+- **A click toggled an item of a multiple selection twice**: the list selected the item and the CollectionView handler toggled it again, so a click on an unselected item left it unselected (a single selection was not affected). A click now selects the item, and the next click deselects it.
+- **A new SwipeItem icon was loaded twice (MAUI 11.0.20)**: MAUI 11.0.20 updates a MenuItem's `Source` on its handler itself when its `IconImageSource` changes, and the Linux SwipeItem handler did the same, so each new icon was loaded twice and the extra one released. The handler now leaves it to MAUI.
+
 ## [11.0.10.5] - 2026-12-01
 
 > Built on .NET MAUI 11.0.10, as 11.0.10.4. Only the templates and the Visual Studio extension change.

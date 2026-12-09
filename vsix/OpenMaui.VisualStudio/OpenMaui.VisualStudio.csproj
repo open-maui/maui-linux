@@ -5,7 +5,7 @@
        engine where it is. There is no second copy of the templates to maintain. -->
   <PropertyGroup>
     <TargetFramework>net472</TargetFramework>
-    <Version>11.0.10.5</Version>
+    <Version>11.0.20.1</Version>
     <IsPackable>false</IsPackable>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>

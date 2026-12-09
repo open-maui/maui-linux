@@ -154,8 +154,59 @@ public class SkiaIndicatorView : SkiaView
     /// </summary>
     public bool HideSingle { get; set; } = true;
 
+    private SkiaView? _templateContent;
+
+    /// <summary>
+    /// The view that shows the indicators instead of the drawn ones: the layout of an
+    /// IndicatorView.IndicatorTemplate (MAUI's ITemplatedIndicatorView.IndicatorsLayoutOverride),
+    /// whose items select their position when tapped. <see langword="null"/> draws the indicators.
+    /// </summary>
+    public SkiaView? TemplateContent
+    {
+        get => _templateContent;
+        set
+        {
+            if (ReferenceEquals(_templateContent, value))
+                return;
+            if (_templateContent is not null)
+                RemoveChild(_templateContent);
+            _templateContent = value;
+            if (value is not null)
+                AddChild(value);
+            InvalidateMeasure();
+            Invalidate();
+        }
+    }
+
+    protected override Rect ArrangeOverride(Rect bounds)
+    {
+        if (_templateContent is { IsVisible: true } content)
+        {
+            var margin = content.Margin;
+            var area = new SKRect(
+                (float)(bounds.Left + margin.Left),
+                (float)(bounds.Top + margin.Top),
+                (float)Math.Max(bounds.Left + margin.Left, bounds.Right - margin.Right),
+                (float)Math.Max(bounds.Top + margin.Top, bounds.Bottom - margin.Bottom));
+            var desired = content.Measure(new Size(area.Width, area.Height));
+            content.Arrange(SkiaPage.AlignContent(content, area, desired));
+        }
+        return bounds;
+    }
+
     protected override Size MeasureOverride(Size availableSize)
     {
+        if (_templateContent is { } content)
+        {
+            if (!content.IsVisible)
+                return Size.Zero;
+            var margin = content.Margin;
+            var size = content.Measure(new Size(
+                Math.Max(0, availableSize.Width - margin.HorizontalThickness),
+                Math.Max(0, availableSize.Height - margin.VerticalThickness)));
+            return new Size(size.Width + margin.HorizontalThickness, size.Height + margin.VerticalThickness);
+        }
+
         if (_count <= 0 || (HideSingle && _count <= 1))
         {
             return Size.Zero;
@@ -170,7 +221,8 @@ public class SkiaIndicatorView : SkiaView
 
     protected override void OnDraw(SKCanvas canvas, SKRect bounds)
     {
-        if (_count <= 0 || (HideSingle && _count <= 1)) return;
+        // A template's views draw themselves, as children.
+        if (_templateContent is not null || _count <= 0 || (HideSingle && _count <= 1)) return;
 
         canvas.Save();
         var skBounds = new SKRect((float)Bounds.Left, (float)Bounds.Top, (float)(Bounds.Left + Bounds.Width), (float)(Bounds.Top + Bounds.Height));
@@ -288,6 +340,10 @@ public class SkiaIndicatorView : SkiaView
     {
         if (!IsVisible || !Bounds.Contains(x, y)) return null;
 
+        // A template's views take their own taps (each selects its position).
+        if (_templateContent is not null)
+            return base.HitTest(x, y);
+
         // Check if click is on an indicator
         if (_count > 0)
         {
@@ -321,7 +377,7 @@ public class SkiaIndicatorView : SkiaView
 
     public override void OnPointerPressed(PointerEventArgs e)
     {
-        if (!IsEnabled || _count <= 0) return;
+        if (!IsEnabled || _count <= 0 || _templateContent is not null) return;
 
         // Calculate which indicator was clicked
         int visibleCount = Math.Min(_count, MaximumVisible);

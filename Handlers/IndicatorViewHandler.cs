@@ -31,6 +31,7 @@ public partial class IndicatorViewHandler : LinuxViewHandler<IndicatorView, Skia
             [nameof(IndicatorView.MaximumVisible)] = MapMaximumVisible,
             [nameof(IndicatorView.HideSingle)] = MapHideSingle,
             [nameof(IndicatorView.ItemsSource)] = MapItemsSource,
+            [nameof(ITemplatedIndicatorView.IndicatorsLayoutOverride)] = MapIndicatorsLayoutOverride,
         };
 
     public static CommandMapper<IndicatorView, IndicatorViewHandler> CommandMapper =
@@ -219,6 +220,34 @@ public partial class IndicatorViewHandler : LinuxViewHandler<IndicatorView, Skia
         }
 
         handler.PlatformView.Count = count;
+    }
+
+    /// <summary>
+    /// The layout that shows an <see cref="IndicatorView.IndicatorTemplate"/>, one templated view per
+    /// item, as MAUI's Windows handler shows it (MAUI 11.0.20 maps it again when the template changes,
+    /// also when one is set after the view is shown). Without a template, the drawn indicators are back.
+    /// </summary>
+    public static void MapIndicatorsLayoutOverride(IIndicatorViewHandler handler, IIndicatorView indicator)
+    {
+        if (handler is not IndicatorViewHandler linuxHandler || linuxHandler.PlatformView is null)
+            return;
+
+        SkiaView? content = null;
+        if ((indicator as ITemplatedIndicatorView)?.IndicatorsLayoutOverride is { } layout && linuxHandler.MauiContext is { } mauiContext)
+        {
+            try
+            {
+                if (layout is Element { Handler: null } element)
+                    element.Handler = layout.ToViewHandler(mauiContext);
+                content = layout.Handler?.PlatformView as SkiaView;
+            }
+            catch (Exception ex)
+            {
+                Microsoft.Maui.Platform.Linux.Services.DiagnosticLog.Error("IndicatorViewHandler", $"Failed to render the indicator template: {ex.Message}", ex);
+            }
+        }
+
+        linuxHandler.PlatformView.TemplateContent = content;
     }
 
     /// <summary>MAUI's <c>MapIndicatorShape</c>: the indicators' shape (IndicatorView.IndicatorsShape).</summary>

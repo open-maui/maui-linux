@@ -283,6 +283,12 @@ public partial class CollectionViewHandler : LinuxViewHandler<CollectionView, Sk
                 }
             }
 
+            // The platform view has selected the item itself (SkiaCollectionView.OnItemTapped) and
+            // SelectionChanged brought the selection over: toggling it here as well took a multiple
+            // selection's item out again on the same click.
+            if (PlatformView?.SelectionMode is not null and not SkiaSelectionMode.None)
+                return;
+
             // Handle selection if gesture wasn't processed
             if (VirtualView.SelectionMode == SelectionMode.Single)
             {

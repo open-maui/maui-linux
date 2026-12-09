@@ -303,6 +303,14 @@ public static class GestureManager
             {
                 return current;
             }
+
+            // A tap on an item of a list that selects is the list's: the recognizers of the
+            // list's parents do not fire for it, as on Android, iOS and Windows (MAUI 11.0.20,
+            // dotnet/maui#39630). A list without selection lets the tap through.
+            if (!ReferenceEquals(current, view) && current is SelectableItemsView { SelectionMode: not SelectionMode.None })
+            {
+                return null;
+            }
         }
         return null;
     }

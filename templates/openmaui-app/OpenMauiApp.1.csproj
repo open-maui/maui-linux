@@ -83,7 +83,7 @@
 		<PackageReference Include="OpenMaui.Hosting" Version="10.0.*" />
 		<PackageReference Include="OpenMaui.Controls.Linux" Version="10.0.*" Condition="$([MSBuild]::IsOSPlatform('linux'))" />
 <!--#else -->
-		<PackageReference Include="Microsoft.Maui.Controls" Version="11.0.10" />
+		<PackageReference Include="Microsoft.Maui.Controls" Version="11.0.20" />
 		<PackageReference Include="OpenMaui.Hosting" Version="11.0.*" />
 		<PackageReference Include="OpenMaui.Controls.Linux" Version="11.0.*" Condition="$([MSBuild]::IsOSPlatform('linux'))" />
 <!--#endif -->
