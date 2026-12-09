@@ -38,7 +38,7 @@ Each OS builds its own platforms, and Linux builds the plain target (`net11.0`).
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="Microsoft.Maui.Controls" Version="11.0.10" />
+  <PackageReference Include="Microsoft.Maui.Controls" Version="11.0.20" />
   <PackageReference Include="OpenMaui.Hosting" Version="11.0.*" />
   <PackageReference Include="OpenMaui.Controls.Linux" Version="11.0.*" Condition="$([MSBuild]::IsOSPlatform('linux'))" />
 </ItemGroup>

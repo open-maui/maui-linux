@@ -15,16 +15,16 @@ Every finding is reviewed in `tools/StubScan/baseline.json`:
 
 The **Tests** workflow (`.gitea/workflows/tests.yml`) runs the scan. It fails when it finds something that is not in the baseline, which happens when a library update brings in a stub nobody has reviewed. To review new findings, run `dotnet run --project tools/StubScan -- --write-baseline`. That adds them as `unreviewed`, which still fails. Grep the bridge folders for the type, set each finding's status, then commit. Use `--report <file.md>` to list every open member, and `--verbose` to print them all.
 
-## Scan of 2026-11-19
+## Scan of 2026-12-08
 
 Package versions are the ones `tests/Compat` restores:
 
 | Package | Version | Findings | covered | n/a | open |
 |---|---|---:|---:|---:|---:|
-| Microsoft.Maui.Core | 11.0.10 | 610 | 522 | 88 | 0 |
-| Microsoft.Maui.Controls.Core | 11.0.10 | 361 | 318 | 43 | 0 |
-| Microsoft.Maui.Essentials | 11.0.10 | 248 | 226 | 22 | 0 |
-| Microsoft.Maui.Controls.Xaml | 11.0.10 | 0 | 0 | 0 | 0 |
+| Microsoft.Maui.Core | 11.0.20 | 613 | 522 | 91 | 0 |
+| Microsoft.Maui.Controls.Core | 11.0.20 | 363 | 320 | 43 | 0 |
+| Microsoft.Maui.Essentials | 11.0.20 | 248 | 226 | 22 | 0 |
+| Microsoft.Maui.Controls.Xaml | 11.0.20 | 0 | 0 | 0 | 0 |
 | CommunityToolkit.Maui.Core | 17.0.0 | 58 | 45 | 13 | 0 |
 | CommunityToolkit.Maui | 17.0.0 | 55 | 55 | 0 | 0 |
 | CommunityToolkit.Maui.MediaElement | 12.0.0 | 47 | 43 | 3 | 1 |
@@ -54,7 +54,7 @@ Package versions are the ones `tests/Compat` restores:
 | Syncfusion.Maui.GridCommon | 35.2.12 | 0 | 0 | 0 | 0 |
 | Syncfusion.Maui.Rotator | 35.2.12 | 0 | 0 | 0 | 0 |
 | Syncfusion.Maui.SignaturePad | 35.2.12 | 0 | 0 | 0 | 0 |
-| **Total** | | **2490** | **2158** | **328** | **4** |
+| **Total** | | **2495** | **2160** | **331** | **4** |
 
 Counts are per method, so a single gap can be many findings. The Syncfusion Scheduler's 75 open findings, for example, are one desktop feature (the horizontal resource view).
 

@@ -9,6 +9,15 @@ How to move an app between OpenMaui release lines. The policy behind these notes
 3. Read the section for your jump below and check the behaviour changes it lists against your app.
 4. Run `OPENMAUI_DOCTOR=1 ./YourApp` on your target machines after upgrading; new releases can start using optional system libraries you do not have yet.
 
+## 11.0.10.x to 11.0.20.1
+
+**Dependencies:** MAUI 11.0.10 to 11.0.20 (`Microsoft.Maui.Controls`, `Graphics`, `Graphics.Skia`, `Controls.Maps`, `Components.WebView.Maui`). Move your own `Microsoft.Maui.Controls` reference (and the others, if your project references them) to 11.0.20, or restore fails with `NU1605`. MAUI 11.0.20 depends on the .NET 11.0.1 libraries, so a `Microsoft.Extensions.*` or ASP.NET Core package your project references directly at 11.0.0 moves to 11.0.1 too. The .NET 11 SDK and runtime it needs are unchanged (`11.0.100`, `11.0.0`).
+
+**Behaviour:**
+
+- A tap on an item of a CollectionView whose `SelectionMode` is Single or Multiple no longer fires a `TapGestureRecognizer` on the list's parents, as on Android, iOS and (since MAUI 11.0.20) Windows. An app that relied on a parent's recognizer for item taps handles the list's `SelectionChanged` instead, or puts the recognizer in the item template. A list with `SelectionMode` None lets the tap through, as before.
+- An `IndicatorView.IndicatorTemplate` is now shown. It was ignored, so an app that set one, and only saw the drawn dots on Linux, now gets the template's views, as on Windows.
+
 ## 11.0.10.1 to 11.0.10.2
 
 **Behaviour:** the native window title (taskbar, window switcher) follows MAUI's rule, as on Windows and Mac Catalyst: `Window.Title`, else the Title the app set on its Shell. A ContentPage's or NavigationPage's `Title` no longer becomes the window title (it did at startup, and when it was swapped in with `Window.Page`, on Linux only). An app that titled its window that way sets `Window.Title` (in `CreateWindow`) instead; an untitled window shows `LinuxApplicationOptions.Title` when set, else the app's `ApplicationTitle`.

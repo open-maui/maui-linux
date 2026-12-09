@@ -103,6 +103,59 @@ public class CollectionRowInputTests
         host.Context.Render();
         tapped.Should().Equal("b");
     }
+    // MAUI 11.0.20 (dotnet/maui#39630): a tap that selects an item is the list's; a tap
+    // recognizer on a parent of the list does not fire for it, as on Android, iOS and Windows.
+    // A list without selection lets the tap through to the parent.
+    [Theory]
+    [InlineData(SelectionMode.Single, false)]
+    [InlineData(SelectionMode.Multiple, false)]
+    [InlineData(SelectionMode.None, true)]
+    public void A_tap_on_an_item_reaches_a_parents_tap_recognizer_only_without_selection(SelectionMode mode, bool parentFires)
+    {
+        var parentTaps = 0;
+        var list = new CollectionView
+        {
+            ItemsSource = new[] { "a", "b", "c" },
+            SelectionMode = mode,
+            ItemTemplate = new DataTemplate(() => new Label { Text = "row", HeightRequest = 40 }),
+        };
+        var grid = new Grid { Children = { list } };
+        var tap = new TapGestureRecognizer();
+        tap.Tapped += (s, e) => parentTaps++;
+        grid.GestureRecognizers.Add(tap);
+        using var host = new HeadlessMauiHost(new ContentPage { Content = grid }, withEngine: true);
+        host.Context.Render();
+
+        Tap(host, ((SkiaCollectionView)list.Handler!.PlatformView!).GetItemView(1)!);
+
+        parentTaps.Should().Be(parentFires ? 1 : 0);
+        if (mode != SelectionMode.None)
+            (mode == SelectionMode.Single ? list.SelectedItem : list.SelectedItems.SingleOrDefault()).Should().Be("b");
+    }
+
+    // One click selects an item of a multiple selection and the next one deselects it: the
+    // list's own selection and the handler's both toggled it, so a click took it out again.
+    [Fact]
+    public void A_click_toggles_an_item_of_a_multiple_selection_once()
+    {
+        var list = new CollectionView
+        {
+            ItemsSource = new[] { "a", "b", "c" },
+            SelectionMode = SelectionMode.Multiple,
+            ItemTemplate = new DataTemplate(() => new Label { Text = "row", HeightRequest = 40 }),
+        };
+        using var host = new HeadlessMauiHost(new ContentPage { Content = list }, withEngine: true);
+        host.Context.Render();
+        var skia = (SkiaCollectionView)list.Handler!.PlatformView!;
+
+        Tap(host, skia.GetItemView(1)!);
+        list.SelectedItems.Should().Equal("b");
+        Tap(host, skia.GetItemView(2)!);
+        list.SelectedItems.Should().Equal("b", "c");
+        Tap(host, skia.GetItemView(1)!);
+        list.SelectedItems.Should().Equal("c");
+    }
+
     [Fact]
     public void A_pointer_recognizer_inside_a_row_gets_the_pointer_and_the_item_is_still_selected()
     {

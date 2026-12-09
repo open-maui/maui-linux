@@ -16,10 +16,10 @@
     "CommunityToolkit.Maui": "17.0.0",
     "CommunityToolkit.Maui.Core": "17.0.0",
     "CommunityToolkit.Maui.MediaElement": "12.0.0",
-    "Microsoft.Maui.Controls.Core": "11.0.10",
-    "Microsoft.Maui.Controls.Xaml": "11.0.10",
-    "Microsoft.Maui.Core": "11.0.10",
-    "Microsoft.Maui.Essentials": "11.0.10",
+    "Microsoft.Maui.Controls.Core": "11.0.20",
+    "Microsoft.Maui.Controls.Xaml": "11.0.20",
+    "Microsoft.Maui.Core": "11.0.20",
+    "Microsoft.Maui.Essentials": "11.0.20",
     "Syncfusion.Maui.Buttons": "35.2.12",
     "Syncfusion.Maui.Calendar": "35.2.12",
     "Syncfusion.Maui.Cards": "35.2.12",
@@ -28,6 +28,7 @@
     "Syncfusion.Maui.Core": "35.2.12",
     "Syncfusion.Maui.Data": "35.2.12",
     "Syncfusion.Maui.DataGrid": "35.2.12",
+    "Syncfusion.Maui.DataPager": "35.2.12",
     "Syncfusion.Maui.DataSource": "35.2.12",
     "Syncfusion.Maui.GridCommon": "35.2.12",
     "Syncfusion.Maui.ImageEditor": "35.2.12",
@@ -1674,6 +1675,12 @@
       "by": "Handlers/CarouselViewHandler.cs"
     },
     {
+      "id": "Microsoft.Maui.Controls|windows-only|Microsoft.Maui.Controls.Handlers.Items.CollectionViewHandler::get_PreventGestureBubbling",
+      "status": "covered",
+      "reason": "a tap on an item of a CollectionView that selects is the list's: the recognizers of the list's parents do not fire for it, as MAUI 11.0.20 does on Windows and iOS (dotnet/maui#39630); a list without selection lets the tap through (A_tap_on_an_item_reaches_a_parents_tap_recognizer_only_without_selection)",
+      "by": "Handlers/GestureManager.cs"
+    },
+    {
       "id": "Microsoft.Maui.Controls|windows-only|Microsoft.Maui.Controls.Handlers.Items.GroupableItemsViewHandler`1::CreateCollectionViewSource",
       "status": "covered",
       "reason": "IsGrouped flattens the groups into header, item and footer rows and follows changes of the groups",
@@ -2286,6 +2293,12 @@
       "status": "covered",
       "reason": "Tap/pan/pinch/swipe/pointer/drag-drop recognizers driven by GestureManager",
       "by": "Handlers/GestureManager.cs,Services/DragDropService.cs"
+    },
+    {
+      "id": "Microsoft.Maui.Controls|windows-only|Microsoft.Maui.Controls.Platform.GesturePlatformManager::IsTapOnCollectionViewItem",
+      "status": "covered",
+      "reason": "a tap on an item of a CollectionView that selects is the list's: the recognizers of the list's parents do not fire for it, as MAUI 11.0.20 does on Windows and iOS (dotnet/maui#39630); a list without selection lets the tap through (A_tap_on_an_item_reaches_a_parents_tap_recognizer_only_without_selection)",
+      "by": "Handlers/GestureManager.cs"
     },
     {
       "id": "Microsoft.Maui.Controls|windows-only|Microsoft.Maui.Controls.Platform.GesturePlatformManager::OnManipulationCompleted",
@@ -4693,6 +4706,12 @@
       "by": "Handlers/IndicatorViewHandler.cs"
     },
     {
+      "id": "Microsoft.Maui|stub|Microsoft.Maui.Handlers.IndicatorViewHandler::MapIndicatorsLayoutOverride(Microsoft.Maui.Handlers.IIndicatorViewHandler,Microsoft.Maui.IIndicatorView)",
+      "status": "covered",
+      "reason": "IndicatorView.IndicatorTemplate: the Linux handler maps IndicatorsLayoutOverride and the Skia indicator view shows the template's layout instead of the drawn indicators, also when the template is set after the view is shown (IndicatorTemplateTests)",
+      "by": "Handlers/IndicatorViewHandler.cs,Views/SkiaIndicatorView.cs"
+    },
+    {
       "id": "Microsoft.Maui|stub|Microsoft.Maui.Handlers.IndicatorViewHandler::MapMaximumVisible(Microsoft.Maui.Handlers.IIndicatorViewHandler,Microsoft.Maui.IIndicatorView)",
       "status": "covered",
       "reason": "OpenMaui registers its own handler for this control (Hosting/LinuxMauiAppBuilderExtensions.cs); MAUI's neutral one is never used",
@@ -5588,6 +5607,11 @@
       "by": "Services/ImageSources/LinuxImageSourceServices.cs"
     },
     {
+      "id": "Microsoft.Maui|windows-only|Microsoft.Maui.FontImageSourceService::GetUnpackagedFontSource",
+      "status": "not-applicable",
+      "reason": "locates a font file for an unpackaged WinUI app; the Linux image source services load FontImageSource glyphs from the app's registered fonts"
+    },
+    {
       "id": "Microsoft.Maui|windows-only|Microsoft.Maui.FontImageSourceService::RenderImageSource",
       "status": "covered",
       "reason": "Linux image source services registered via ConfigureImageSources",
@@ -6204,12 +6228,6 @@
     },
     {
       "id": "Microsoft.Maui|windows-only|Microsoft.Maui.Handlers.IndicatorViewHandler::ConnectHandler",
-      "status": "covered",
-      "reason": "OpenMaui registers its own handler for this control (Hosting/LinuxMauiAppBuilderExtensions.cs); MAUI's neutral one is never used",
-      "by": "Handlers/IndicatorViewHandler.cs"
-    },
-    {
-      "id": "Microsoft.Maui|windows-only|Microsoft.Maui.Handlers.IndicatorViewHandler::UpdateIndicator",
       "status": "covered",
       "reason": "OpenMaui registers its own handler for this control (Hosting/LinuxMauiAppBuilderExtensions.cs); MAUI's neutral one is never used",
       "by": "Handlers/IndicatorViewHandler.cs"
@@ -7589,6 +7607,11 @@
       "reason": "WinUI-typed helper (FrameworkElement/XamlRoot/AppWindow); OpenMaui's Skia views and windows replace it"
     },
     {
+      "id": "Microsoft.Maui|windows-only|Microsoft.Maui.Platform.WrapperView::InvalidateShadow",
+      "status": "not-applicable",
+      "reason": "WinUI-typed helper (FrameworkElement/XamlRoot/AppWindow); OpenMaui's Skia views and windows replace it"
+    },
+    {
       "id": "Microsoft.Maui|windows-only|Microsoft.Maui.Platform.WrapperView::OnChildSizeChanged",
       "status": "not-applicable",
       "reason": "WinUI-typed helper (FrameworkElement/XamlRoot/AppWindow); OpenMaui's Skia views and windows replace it"
@@ -7625,6 +7648,11 @@
     },
     {
       "id": "Microsoft.Maui|windows-only|Microsoft.Maui.Platform.WrapperView::UpdateShadowSize",
+      "status": "not-applicable",
+      "reason": "WinUI-typed helper (FrameworkElement/XamlRoot/AppWindow); OpenMaui's Skia views and windows replace it"
+    },
+    {
+      "id": "Microsoft.Maui|windows-only|Microsoft.Maui.Platform.WrapperView::UpdateShadowVisibility",
       "status": "not-applicable",
       "reason": "WinUI-typed helper (FrameworkElement/XamlRoot/AppWindow); OpenMaui's Skia views and windows replace it"
     },
