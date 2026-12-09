@@ -479,6 +479,9 @@ public partial class SkiaTimePicker : SkiaView
 
     public override void OnPointerPressed(PointerEventArgs e)
     {
+        // The popup is drawn and hit-tested in window coordinates (ScreenBounds); the event is in
+        // this view's space, which a ScrollView above it shifts by its offset.
+        var w = ToWindow(e.X, e.Y);
         if (!IsEnabled) return;
 
         if (IsOpen)
@@ -487,17 +490,17 @@ public partial class SkiaTimePicker : SkiaView
             var popupRect = GetPopupRect(new SKRect((float)screenBounds.Left, (float)screenBounds.Top, (float)screenBounds.Right, (float)screenBounds.Bottom));
 
             var headerRect = new SKRect(popupRect.Left, popupRect.Top, popupRect.Right, popupRect.Top + HeaderHeight);
-            if (headerRect.Contains(e.X, e.Y))
+            if (headerRect.Contains(w.X, w.Y))
             {
-                _isSelectingHours = e.X < popupRect.Left + ClockSize / 2;
+                _isSelectingHours = w.X < popupRect.Left + ClockSize / 2;
                 Invalidate();
                 return;
             }
 
             var clockCenterX = popupRect.Left + ClockSize / 2;
             var clockCenterY = popupRect.Top + HeaderHeight + ClockSize / 2;
-            var dx = e.X - clockCenterX;
-            var dy = e.Y - clockCenterY;
+            var dx = w.X - clockCenterX;
+            var dy = w.Y - clockCenterY;
             var distance = Math.Sqrt(dx * dx + dy * dy);
 
             if (distance <= ClockRadius + 20)
@@ -523,7 +526,7 @@ public partial class SkiaTimePicker : SkiaView
                 return;
             }
 
-            if (screenBounds.Contains(e.X, e.Y))
+            if (screenBounds.Contains(w.X, w.Y))
             {
                 IsOpen = false;
             }
