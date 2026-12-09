@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Microsoft.Maui.Platform.Linux.FFImageLoading</RootNamespace>
+    <AssemblyName>OpenMaui.Controls.Linux.FFImageLoading</AssemblyName>
+
+    <!-- NuGet Package Properties -->
+    <PackageId>OpenMaui.Controls.Linux.FFImageLoading</PackageId>
+    <Version>11.0.20.1</Version>
+    <Authors>MarketAlly Pte Ltd, David H. Friedel Jr.</Authors>
+    <Company>MarketAlly Pte Ltd</Company>
+    <Product>OpenMaui FFImageLoading bridge (Linux)</Product>
+    <Description>Runs FFImageLoading.Maui's CachedImage on Linux. FFImageLoading's platform-neutral build, which Linux apps get, has no image service, decoder or CachedImage handler; this package supplies them on OpenMaui's Skia renderer: loading from files, app resources, URLs (with its disk and memory caches), streams, embedded resources, data URLs and SVG, downsampling, placeholders, animated GIFs and its transformations (circle, rounded, corners, crop, blur, grayscale, sepia, tint, colour space, colour fill, flip, rotate). Call .UseLinuxFFImageLoading() after .UseFFImageLoading().</Description>
+    <Copyright>Copyright 2025-2026 MarketAlly Pte Ltd</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/open-maui/maui-linux</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/open-maui/maui-linux.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>maui;linux;openmaui;ffimageloading;cachedimage;skia</PackageTags>
+    <PackageIcon>logo_only.png</PackageIcon>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
+    <IsPackable>true</IsPackable>
+
+    <EnablePackageValidation>true</EnablePackageValidation>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Main package: SkiaImage (the platform view), the handler base and the GIF frame type. -->
+    <ProjectReference Include="../OpenMaui.Controls.Linux.csproj" />
+
+    <!-- The release the internal-member bindings (FFInternals) are verified against.
+         It ships net8.0/net9.0 assets only; its net9.0 build is the one a net11.0 app loads. -->
+    <PackageReference Include="FFImageLoading.Maui" Version="1.3.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../assets/logo_only.png" Pack="true" PackagePath="" />
+    <None Include="../README.md" Pack="true" PackagePath="" />
+  </ItemGroup>
+
+</Project>

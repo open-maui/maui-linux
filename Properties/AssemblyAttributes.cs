@@ -28,3 +28,6 @@ using System.Runtime.CompilerServices;
 // events and animation ticks to drive controls whose native input and
 // invalidation are stubbed in Syncfusion's platform-neutral build.
 [assembly: InternalsVisibleTo("OpenMaui.Controls.Linux.Syncfusion")]
+// The FFImageLoading bridge package (also lockstep) shows its images in SkiaImage,
+// with the animated-GIF frames (ImageFrame) the built-in image services use.
+[assembly: InternalsVisibleTo("OpenMaui.Controls.Linux.FFImageLoading")]

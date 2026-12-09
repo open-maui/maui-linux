@@ -670,7 +670,9 @@ public partial class SkiaLabel : SkiaView
     /// </summary>
     internal bool ShowsFormattedText => TextType != TextType.Html && FormattedText is { Spans.Count: > 0 };
 
-    private SKColor ToSKColor(Color? color) => TextRenderingHelper.ToSKColor(color, SkiaTheme.TextPrimarySK);
+    // A label without a TextColor takes the theme's text colour (light text in dark mode), as
+    // WinUI's default foreground does; the fixed light-theme TextPrimarySK left it dark on a dark page.
+    private SKColor ToSKColor(Color? color) => TextRenderingHelper.ToSKColor(color, SkiaTheme.CurrentTextSK);
 
     private string GetDisplayText()
     {

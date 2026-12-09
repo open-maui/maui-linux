@@ -983,7 +983,7 @@
         "tests": [
           "FFImageLoadingCompatTests"
         ],
-        "notes": "net8.0/net9.0 assets only; the generic build has no image service or CachedImage handler."
+        "notes": "Through OpenMaui.Controls.Linux.FFImageLoading: UseLinuxFFImageLoading() after UseFFImageLoading(). Its net8.0/net9.0 generic build has no image service, decoder or CachedImage handler; the bridge supplies them on Skia: file, app-resource, stream and data-URL sources, the memory cache, downsampling, transformations, EXIF orientation, animated GIFs, the error placeholder and GetImageAsPngAsync."
       },
       {
         "name": "MarketAlly.Mopups (Mopups fork)",

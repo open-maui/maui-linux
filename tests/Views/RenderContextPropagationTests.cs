@@ -20,8 +20,13 @@ namespace Microsoft.Maui.Controls.Linux.Tests.Views;
 /// inside a layout fell back to SKTypeface.Default and italic / FontFamily
 /// were ignored. Found by the golden tests.
 /// </summary>
+[Collection("LinuxApplication.Current")]
 public class RenderContextPropagationTests
 {
+    // A label without a TextColor follows the app's theme: with no app it draws the light
+    // theme's dark text, which the ink checks and baselines expect, whatever the desktop's theme.
+    public RenderContextPropagationTests() => Microsoft.Maui.Controls.Application.Current = null;
+
     private sealed class FakeContext : IRenderContext
     {
         public ResourceCache Resources { get; } = new();
