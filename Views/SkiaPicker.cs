@@ -678,6 +678,9 @@ public partial class SkiaPicker : SkiaView
 
     public override void OnPointerPressed(PointerEventArgs e)
     {
+        // The popup is drawn and hit-tested in window coordinates (ScreenBounds); the event is in
+        // this view's space, which a ScrollView above it shifts by its offset.
+        var w = ToWindow(e.X, e.Y);
         if (!IsEnabled) return;
 
         var itemHeight = (float)ItemHeight;
@@ -687,9 +690,9 @@ public partial class SkiaPicker : SkiaView
             var screenBounds = ScreenBounds;
             var skScreenBounds = new SKRect((float)screenBounds.Left, (float)screenBounds.Top, (float)(screenBounds.Left + screenBounds.Width), (float)(screenBounds.Top + screenBounds.Height));
             var dropdownRect = GetDropdownRect(skScreenBounds);
-            if (e.Y >= dropdownRect.Top && e.Y <= dropdownRect.Bottom)
+            if (w.Y >= dropdownRect.Top && w.Y <= dropdownRect.Bottom)
             {
-                var itemIndex = (int)((e.Y - dropdownRect.Top) / itemHeight);
+                var itemIndex = (int)((w.Y - dropdownRect.Top) / itemHeight);
                 if (itemIndex >= 0 && itemIndex < _items.Count)
                 {
                     SelectedIndex = itemIndex;
@@ -708,6 +711,8 @@ public partial class SkiaPicker : SkiaView
 
     public override void OnPointerMoved(PointerEventArgs e)
     {
+        // Window coordinates, as in OnPointerPressed.
+        var w = ToWindow(e.X, e.Y);
         if (!_isOpen) return;
 
         var itemHeight = (float)ItemHeight;
@@ -715,9 +720,9 @@ public partial class SkiaPicker : SkiaView
         var skScreenBounds = new SKRect((float)screenBounds.Left, (float)screenBounds.Top, (float)(screenBounds.Left + screenBounds.Width), (float)(screenBounds.Top + screenBounds.Height));
         var dropdownRect = GetDropdownRect(skScreenBounds);
 
-        if (e.Y >= dropdownRect.Top && e.Y <= dropdownRect.Bottom)
+        if (w.Y >= dropdownRect.Top && w.Y <= dropdownRect.Bottom)
         {
-            var newHovered = (int)((e.Y - dropdownRect.Top) / itemHeight);
+            var newHovered = (int)((w.Y - dropdownRect.Top) / itemHeight);
             if (newHovered != _hoveredItemIndex && newHovered >= 0 && newHovered < _items.Count)
             {
                 _hoveredItemIndex = newHovered;

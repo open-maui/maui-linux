@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 Version numbers are aligned with .NET / MAUI versions (e.g., OpenMaui 10.0.x targets .NET 10 / MAUI 10, OpenMaui 11.0.x targets .NET 11 / MAUI 11).
 
-## [11.0.20.1] - unreleased
+## [11.0.20.1] - 2026-12-09
 
 > Built on .NET MAUI 11.0.20, the second MAUI 11 servicing release. The .NET 11 SDK and runtime it needs are unchanged (`11.0.100`, `11.0.0`).
 
@@ -20,6 +20,7 @@ Version numbers are aligned with .NET / MAUI versions (e.g., OpenMaui 10.0.x tar
 ### Fixed
 
 - **A click toggled an item of a multiple selection twice**: the list selected the item and the CollectionView handler toggled it again, so a click on an unselected item left it unselected (a single selection was not affected). A click now selects the item, and the next click deselects it.
+- **In a scrolled page, a Picker's drop-down chose the wrong item**: the drop-down is drawn where the Picker is in the window, but a click on it was measured in the page's unscrolled content, so the page's scroll offset moved the choice (and the hover highlight) further down the list. The DatePicker's calendar and the TimePicker's clock had the same offset. They now measure the click in the window.
 - **A new SwipeItem icon was loaded twice (MAUI 11.0.20)**: MAUI 11.0.20 updates a MenuItem's `Source` on its handler itself when its `IconImageSource` changes, and the Linux SwipeItem handler did the same, so each new icon was loaded twice and the extra one released. The handler now leaves it to MAUI.
 
 ## [11.0.10.5] - 2026-12-01

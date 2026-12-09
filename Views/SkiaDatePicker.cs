@@ -583,6 +583,9 @@ public partial class SkiaDatePicker : SkiaView
 
     public override void OnPointerPressed(PointerEventArgs e)
     {
+        // The popup is drawn and hit-tested in window coordinates (ScreenBounds); the event is in
+        // this view's space, which a ScrollView above it shifts by its offset.
+        var w = ToWindow(e.X, e.Y);
         if (!IsEnabled)
             return;
 
@@ -592,14 +595,14 @@ public partial class SkiaDatePicker : SkiaView
             SKRect calendarRect = GetCalendarRect(screenBounds);
 
             SKRect headerRect = new SKRect(calendarRect.Left, calendarRect.Top, calendarRect.Right, calendarRect.Top + 48f);
-            if (headerRect.Contains(e.X, e.Y))
+            if (headerRect.Contains(w.X, w.Y))
             {
-                if (e.X < calendarRect.Left + 40f)
+                if (w.X < calendarRect.Left + 40f)
                 {
                     _displayMonth = _displayMonth.AddMonths(-1);
                     Invalidate();
                 }
-                else if (e.X > calendarRect.Right - 40f)
+                else if (w.X > calendarRect.Right - 40f)
                 {
                     _displayMonth = _displayMonth.AddMonths(1);
                     Invalidate();
@@ -609,12 +612,12 @@ public partial class SkiaDatePicker : SkiaView
 
             float daysTop = calendarRect.Top + 48f + 30f;
             SKRect daysRect = new SKRect(calendarRect.Left, daysTop, calendarRect.Right, calendarRect.Bottom);
-            if (daysRect.Contains(e.X, e.Y))
+            if (daysRect.Contains(w.X, w.Y))
             {
                 float cellWidth = 40f;
                 float cellHeight = 38.666668f;
-                int col = (int)((e.X - calendarRect.Left) / cellWidth);
-                int dayIndex = (int)((e.Y - daysTop) / cellHeight) * 7 + col - (int)new DateTime(_displayMonth.Year, _displayMonth.Month, 1).DayOfWeek + 1;
+                int col = (int)((w.X - calendarRect.Left) / cellWidth);
+                int dayIndex = (int)((w.Y - daysTop) / cellHeight) * 7 + col - (int)new DateTime(_displayMonth.Year, _displayMonth.Month, 1).DayOfWeek + 1;
                 int daysInMonth = DateTime.DaysInMonth(_displayMonth.Year, _displayMonth.Month);
 
                 if (dayIndex >= 1 && dayIndex <= daysInMonth)
@@ -629,7 +632,7 @@ public partial class SkiaDatePicker : SkiaView
                 return;
             }
 
-            if (screenBounds.Contains(e.X, e.Y))
+            if (screenBounds.Contains(w.X, w.Y))
             {
                 IsOpen = false;
             }
