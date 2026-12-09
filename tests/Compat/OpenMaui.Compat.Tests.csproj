@@ -68,6 +68,7 @@
     <ProjectReference Include="..\..\MediaElement\OpenMaui.Controls.Linux.MediaElement.csproj" />
     <ProjectReference Include="..\..\Pdf\OpenMaui.Controls.Linux.Pdf.csproj" />
     <ProjectReference Include="..\..\Syncfusion\OpenMaui.Controls.Linux.Syncfusion.csproj" />
+    <ProjectReference Include="..\..\FFImageLoading\OpenMaui.Controls.Linux.FFImageLoading.csproj" />
   </ItemGroup>
 
   <ItemGroup>

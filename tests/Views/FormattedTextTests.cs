@@ -24,8 +24,13 @@ using Size = Microsoft.Maui.Graphics.Size;
 /// decorations and family lay out and draw as such, measure follows the
 /// spans, and Span.GestureRecognizers receive taps on the span's drawn rect.
 /// </summary>
+[Collection("LinuxApplication.Current")]
 public class FormattedTextTests
 {
+    // A label without a TextColor follows the app's theme: with no app it draws the light
+    // theme's dark text, which the ink checks and baselines expect, whatever the desktop's theme.
+    public FormattedTextTests() => Microsoft.Maui.Controls.Application.Current = null;
+
     private static FormattedString Formatted(params Span[] spans)
     {
         var f = new FormattedString();

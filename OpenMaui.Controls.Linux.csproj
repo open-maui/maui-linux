@@ -131,6 +131,7 @@
     <Compile Remove="Pdf/**/*.cs" />
     <Compile Remove="Maps/**/*.cs" />
     <Compile Remove="Syncfusion/**/*.cs" />
+    <Compile Remove="FFImageLoading/**/*.cs" />
     <Compile Remove="Blazor/**/*.cs" />
     <Compile Remove="tools/**/*.cs" />
     <Compile Remove="samples/**/*.cs" />

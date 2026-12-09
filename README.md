@@ -32,6 +32,7 @@ This project brings .NET MAUI to Linux desktops with native X11/Wayland support,
 - **Maps**: Opt-in `OpenMaui.Controls.Linux.Maps` package backs `Microsoft.Maui.Controls.Maps` with OpenStreetMap raster tiles in Skia — pan/zoom, pin & polyline overlays, persistent XDG tile cache. Plus a standalone `SkiaMap` view for code-first map UI
 - **PDF**: Opt-in `OpenMaui.Controls.Linux.Pdf` package renders PDF pages with Google's PDFium (bundled for x64 and arm64): `SkiaPdfView` for a scrolling, zoomable document view, `PdfiumDocument` for pages as bitmaps and their text, and `.UseLinuxPdf()` makes Syncfusion's `PdfToImageConverter` (and so `SfPdfViewer`) render
 - **Syncfusion**: Opt-in `OpenMaui.Controls.Linux.Syncfusion` package runs Syncfusion .NET MAUI controls (lists and trees, tabs, charts, inputs and drop-downs, Carousel, Rotator, SignaturePad, SfPopup): call `.UseLinuxSyncfusion()` instead of `.ConfigureSyncfusionCore()`. Bring your own Syncfusion license
+- **FFImageLoading**: Opt-in `OpenMaui.Controls.Linux.FFImageLoading` package runs FFImageLoading.Maui's `CachedImage`: files, app resources, URLs with its caches, streams, data URLs and SVG, downsampling, placeholders, animated GIFs and its transformations. Call `.UseLinuxFFImageLoading()` after `.UseFFImageLoading()`
 - **Effects**: MAUI's effects pipeline (`ConfigureEffects`, `RoutingEffect` to `PlatformEffect` with the Skia view as `Control`), with per-view routed pointer, key and bounds events on `SkiaView` for a platform effect to hook
 - **Third-party libraries**: popular MAUI libraries (CommunityToolkit.Maui, CommunityToolkit.Mvvm, LiveCharts2, ReactiveUI, Prism, SkiaSharp views) run unmodified, measured by a separate compatibility suite and published in the [scorecard](docs/COMPATIBILITY.md)
 
@@ -121,6 +122,26 @@ builder
 ```
 
 `SfView`-based controls (ListView, TreeView, TabView, Charts, the inputs and the rest) lay out, draw their text and graphics, and receive touch, tap, double-tap, right-tap, long-press, drag, wheel, ctrl+wheel pinch and keyboard input. SfCarousel, SfRotator, SfSignaturePad, SfInteractiveScrollView, SfDataGrid's scroller and SfImageEditor's image view get their native views from the package; SfComboBox and SfAutocomplete drop-downs and SfPopup (and the controls that open one) show as overlays. SfDataGrid, SfScheduler and SfPullToRefresh take the mouse and keyboard as on Windows (column and row resizing and dragging, right-click and context menus, appointment drag and resize, pull with a mouse drag), and SfImageEditor edits, saves and exports images. Not covered yet: SfScheduler's desktop horizontal resource view. The package does not include Syncfusion's assemblies; you need your own Syncfusion license.
+
+### Optional: FFImageLoading
+
+FFImageLoading.Maui's platform-neutral build, which Linux apps get, has no image service or `CachedImage` handler, so `new CachedImage()` throws. The opt-in bridge package supplies them on OpenMaui's renderer:
+
+```bash
+dotnet add package OpenMaui.Controls.Linux.FFImageLoading
+```
+
+Then call `UseLinuxFFImageLoading()` after `UseFFImageLoading()` (it does nothing on the other platforms):
+
+```csharp
+builder
+    .UseMauiApp<App>()
+    .UseFFImageLoading()
+    .UseLinux()
+    .UseLinuxFFImageLoading();
+```
+
+`CachedImage` loads from files, app resources (including the SVGs a MAUI app ships), URLs (through FFImageLoading's download, disk and memory caches), streams, embedded resources and data URLs, with downsampling, loading and error placeholders, the fade-in, EXIF orientation, animated GIFs, `ReloadImage`, `Cancel` and `GetImageAsJpgAsync`/`GetImageAsPngAsync`. Its transformations (circle, rounded, corners, crop, blur, grayscale, sepia, tint, colour space, colour fill, flip and rotate) are applied with Skia; a custom `ITransformation` receives a `SkiaBitmapHolder`.
 
 ### Optional: PDF (PDFium)
 

@@ -63,6 +63,11 @@ jobs:
         # built by this pack step.
         run: dotnet pack Syncfusion/OpenMaui.Controls.Linux.Syncfusion.csproj --configuration Release -o ./nupkg
 
+      - name: Pack OpenMaui.Controls.Linux.FFImageLoading
+        # Independent sibling (bridge for FFImageLoading.Maui's platform-neutral
+        # build: CachedImage on Skia); built by this pack step.
+        run: dotnet pack FFImageLoading/OpenMaui.Controls.Linux.FFImageLoading.csproj --configuration Release -o ./nupkg
+
       - name: Pack OpenMaui.Controls.Linux.Pdf
         # Independent sibling (PDFium rendering, SkiaPdfView, Syncfusion
         # PdfToImageConverter patches); built by this pack step.

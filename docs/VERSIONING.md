@@ -13,7 +13,7 @@ Every OpenMaui package version has four parts, `A.B.C.D`:
 
 `A` also names the .NET major (`10` is .NET 10, `net10.0`). A **release line** is everything sharing `A.B.C`: `10.0.101.x` is one line, `10.0.110.x` the next.
 
-All six library packages and the templates ship in lockstep with the same version: `OpenMaui.Controls.Linux`, `OpenMaui.Hosting`, `OpenMaui.Controls.Linux.MediaElement`, `OpenMaui.Controls.Linux.Maps`, `OpenMaui.Controls.Linux.Blazor`, `OpenMaui.Controls.Linux.Syncfusion` and `OpenMaui.Linux.Templates`. Mixing versions across them is not supported.
+All eight library packages, the templates and the Visual Studio extension ship in lockstep with the same version: `OpenMaui.Controls.Linux`, `OpenMaui.Hosting`, `OpenMaui.Controls.Linux.MediaElement`, `OpenMaui.Controls.Linux.Maps`, `OpenMaui.Controls.Linux.Blazor`, `OpenMaui.Controls.Linux.Syncfusion`, `OpenMaui.Controls.Linux.Pdf`, `OpenMaui.Controls.Linux.FFImageLoading`, `OpenMaui.Linux.Templates` and the extension. Mixing versions across them is not supported.
 
 Because `A.B.C` is taken from MAUI, the version number cannot also carry semantic-versioning meaning in its major part. The rules below give it that meaning instead.
 

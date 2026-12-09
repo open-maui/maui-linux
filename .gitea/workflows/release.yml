@@ -83,6 +83,12 @@ jobs:
         # leaves out. Independent sibling: built by this pack step.
         run: dotnet pack Syncfusion/OpenMaui.Controls.Linux.Syncfusion.csproj --configuration Release -o ./nupkg -p:PackageVersion=${{ steps.version.outputs.VERSION }}
 
+      - name: Pack OpenMaui.Controls.Linux.FFImageLoading package
+        # Opt-in sibling for FFImageLoading.Maui: supplies the image service,
+        # decoders, transformations and CachedImage handler its platform-neutral
+        # build leaves out. Independent sibling: built by this pack step.
+        run: dotnet pack FFImageLoading/OpenMaui.Controls.Linux.FFImageLoading.csproj --configuration Release -o ./nupkg -p:PackageVersion=${{ steps.version.outputs.VERSION }}
+
       - name: Pack OpenMaui.Controls.Linux.Pdf package
         # Opt-in sibling: PDF rendering with PDFium (bundled for linux-x64 and
         # linux-arm64 through bblanchon.PDFium.Linux), SkiaPdfView, and the
